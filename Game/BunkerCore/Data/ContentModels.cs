@@ -220,6 +220,7 @@ namespace Bunker.Data
         public Dictionary<string, RoundEventDef> events = new Dictionary<string, RoundEventDef>();
         public Dictionary<string, ActionCardDef> actions = new Dictionary<string, ActionCardDef>();
         public RulesDef rules = new RulesDef();
+        public Bunker.Narration.NarrationDef narration = new Bunker.Narration.NarrationDef();
 
         public IEnumerable<CardDef> CardsOf(CardCategory c)
         {

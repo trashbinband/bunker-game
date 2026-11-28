@@ -19,7 +19,7 @@ namespace Bunker.Scoring
         public float coverage;
         /// <summary>Влияние на итог в процентных пунктах (+ для потребностей, − для угроз).</summary>
         public float impact;
-        /// <summary>Индексы игроков, давших этот тег (для «хирург Игрок 2 спас…»).</summary>
+        /// <summary>Индексы игроков, давших этот тег, по убыванию вклада (для «хирург Игрок 2 спас…»).</summary>
         public List<int> contributors = new List<int>();
     }
 
@@ -64,17 +64,17 @@ namespace Bunker.Scoring
 
             // --- 1. теги группы и кто их дал ---
             var tags = new TagSet();
-            var contributors = new Dictionary<string, List<int>>();
+            var personTags = new Dictionary<int, TagSet>();
             foreach (var ch in survivors)
             {
                 var t = ch.Tags(rules);
                 tags.AddAll(t);
-                foreach (var kv in t.Where(k => k.Value > 0))
-                {
-                    if (!contributors.TryGetValue(kv.Key, out var list)) contributors[kv.Key] = list = new List<int>();
-                    list.Add(ch.playerIndex);
-                }
+                personTags[ch.playerIndex] = t;
             }
+            // кто дал тег: по убыванию вклада (главный — первым)
+            List<int> Contributors(params (string tag, float factor)[] parts) =>
+                personTags.Select(kv => (idx: kv.Key, v: parts.Sum(p => Math.Max(0, kv.Value.Of(p.tag)) * p.factor)))
+                          .Where(x => x.v > 0).OrderByDescending(x => x.v).ThenBy(x => x.idx).Select(x => x.idx).ToList();
             tags.AddAll(match.bunker.tags);
             foreach (var f in match.features) tags.AddAll(f.tags);
             foreach (var e in events) tags.AddAll(e.tags);
@@ -101,11 +101,10 @@ namespace Bunker.Scoring
                     text = kind == FactKind.NeedMet ? n.ok : n.fail,
                     impact = (float)(n.weight * cov),
                 };
-                if (contributors.TryGetValue(n.tag, out var c)) fact.contributors.AddRange(c);
-                foreach (var s in n.substitutes ?? new List<Substitute>())
-                    if (contributors.TryGetValue(s.tag, out var cs)) fact.contributors.AddRange(cs);
-                if (n.satisfiedBy != null && contributors.TryGetValue(n.satisfiedBy, out var cb)) fact.contributors.AddRange(cb);
-                fact.contributors = fact.contributors.Distinct().OrderBy(x => x).ToList();
+                var parts = new List<(string, float)> { (n.tag, 1f) };
+                foreach (var s in n.substitutes ?? new List<Substitute>()) parts.Add((s.tag, s.factor));
+                if (n.satisfiedBy != null) parts.Add((n.satisfiedBy, 100f));
+                fact.contributors = Contributors(parts.ToArray());
                 res.facts.Add(fact);
             }
             res.needsScore = wSum > 0 ? (float)(100.0 * wGot / wSum) : 100f;
@@ -123,9 +122,7 @@ namespace Bunker.Scoring
                 float p = Math.Min(t.max, t.weight * amount);
                 penalty += p;
                 var fact = new EpilogueFact { kind = FactKind.Threat, sourceId = t.id ?? t.tag, tag = t.tag, text = t.text, impact = -p };
-                if (contributors.TryGetValue(t.tag, out var c)) fact.contributors.AddRange(c);
-                if (t.with != null && contributors.TryGetValue(t.with, out var cw)) fact.contributors.AddRange(cw);
-                fact.contributors = fact.contributors.Distinct().OrderBy(x => x).ToList();
+                fact.contributors = Contributors((t.tag, 1f));
                 res.facts.Add(fact);
             }
             res.threatPenalty = penalty;

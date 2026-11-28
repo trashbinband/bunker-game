@@ -1,6 +1,7 @@
 using Bunker.Data;
 using Bunker.Gameplay;
 using Bunker.Scoring;
+using Bunker.Narration;
 using Xunit;
 
 public class CoreTests
@@ -171,5 +172,48 @@ public class CoreTests
             Assert.InRange(r1.survival, 0, 100);
             Assert.Equal(r1.exiled.Select(e => e.survived), r2.exiled.Select(e => e.survived));
         }
+    }
+
+    // ---------- рассказчик на шаблонах ----------
+
+    static (Match, List<Character>, EpilogueResult) Played(ContentDb db, ulong seed)
+    {
+        var m = MatchSetup.Create(db, seed, Names);
+        var surv = m.players.Take(m.seats).ToList();
+        var r = SurvivalCalculator.Calculate(db, m, surv, m.players.Skip(m.seats).ToList(), m.roundEvents.Count);
+        return (m, surv, r);
+    }
+
+    [Fact]
+    public void Story_IsDeterministic_AndHasNoUnfilledPlaceholders()
+    {
+        var db = Db();
+        for (ulong s = 0; s < 300; s++)
+        {
+            var (m, surv, r) = Played(db, s);
+            var a = new TemplateNarrator().Tell(db, m, surv, r, "ru");
+            var b = new TemplateNarrator().Tell(db, m, surv, r, "ru");
+            var all = string.Join("\n", a.paragraphs.Select(p => p.label + " " + p.text).Append(a.verdict).Concat(a.exiles));
+            Assert.Equal(all, string.Join("\n", b.paragraphs.Select(p => p.label + " " + p.text).Append(b.verdict).Concat(b.exiles)));
+            Assert.DoesNotContain("{", all);
+            Assert.DoesNotContain("}", all);
+            Assert.Equal(r.exiled.Count, a.exiles.Count);
+            Assert.False(string.IsNullOrWhiteSpace(a.verdict));
+        }
+    }
+
+    [Fact]
+    public void Story_MentionsAllSurvivorsInIntro_AndCreditsSurgeon()
+    {
+        var db = Db(); var m = FixedMatch(db, 24);
+        var surgeon = Person(db, 0, Sex.Female, 40, "prof_surgeon");
+        var group = new List<Character> { surgeon, Person(db, 1, Sex.Male, 30, "prof_lawyer") };
+        var r = SurvivalCalculator.Calculate(db, m, group, new Character[0], 0);
+        var story = new TemplateNarrator { cardLineChance = 0 }.Tell(db, m, group, r, "ru");
+        Assert.Contains("P1 (хирург)", story.paragraphs[0].text);
+        Assert.Contains("P2 (юрист)", story.paragraphs[0].text);
+        // фраза про медицину должна быть в женском роде, если упоминает хирурга
+        var all = string.Join(" ", story.paragraphs.Select(p => p.text));
+        if (all.Contains("P1 (хирург) лечил")) Assert.Contains("P1 (хирург) лечила", all);
     }
 }

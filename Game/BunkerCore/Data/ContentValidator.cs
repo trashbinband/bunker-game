@@ -126,6 +126,40 @@ namespace Bunker.Data
                 if (!r.seats.TryGetValue(n.ToString(), out var s) || s < 1 || s >= n)
                     Err("rules/seats", $"для {n} игроков число мест должно быть от 1 до {n - 1}");
 
+            // --- шаблоны эпилога ---
+            var nar = db.narration;
+            var knownFacts = new HashSet<string>(
+                r.baseNeeds.Select(x => x.id ?? x.tag).Concat(r.baseThreats.Select(x => x.id ?? x.tag))
+                 .Concat(db.catastrophes.Values.SelectMany(c => c.needs.Select(x => x.id ?? x.tag).Concat(c.threats.Select(x => x.id ?? x.tag))))
+                 .Concat(db.events.Values.SelectMany(e => e.needs.Select(x => x.id ?? x.tag).Concat(e.threats.Select(x => x.id ?? x.tag)))));
+            var allowed = new HashSet<string> { "who", "player", "a", "he", "survivors", "catastrophe", "bunker", "months", "survival", "m", "name", "profession" };
+            void CheckLines(string where, LocLines lines)
+            {
+                if (lines == null) return;
+                foreach (var l in lines.Values.SelectMany(x => x))
+                    foreach (Match m in Regex.Matches(l, @"\{(\w+)\}"))
+                        if (!allowed.Contains(m.Groups[1].Value)) Err(where, $"неизвестная подстановка {{{m.Groups[1].Value}}} в «{l}»");
+            }
+            if (nar.monthLabel == null) Err("narration", "нет monthLabel");
+            if (nar.intro == null || !nar.intro.ContainsKey("ru")) Err("narration", "нет intro (ru)");
+            if (nar.verdicts.Count == 0) Err("narration", "нет verdicts");
+            CheckLines("narration/intro", nar.intro);
+            foreach (var kv in nar.introByCatastrophe)
+            {
+                if (!db.catastrophes.ContainsKey(kv.Key)) Err("narration/introByCatastrophe", $"нет катастрофы '{kv.Key}'");
+                CheckLines($"narration/intro:{kv.Key}", kv.Value);
+            }
+            foreach (var kv in nar.facts)
+            {
+                if (!knownFacts.Contains(kv.Key)) Err("narration/facts", $"нет потребности или угрозы с id '{kv.Key}'");
+                CheckLines($"narration/facts:{kv.Key}", kv.Value.met); CheckLines($"narration/facts:{kv.Key}", kv.Value.partial);
+                CheckLines($"narration/facts:{kv.Key}", kv.Value.failed); CheckLines($"narration/facts:{kv.Key}", kv.Value.threat);
+            }
+            foreach (var kv in nar.connectors) CheckLines($"narration/connectors:{kv.Key}", kv.Value);
+            foreach (var v in nar.verdicts) CheckLines("narration/verdicts", v.text);
+            CheckLines("rules/outsideSurvived", r.outsideSurvived); CheckLines("rules/outsideDied", r.outsideDied);
+            foreach (var c in db.cards.Values) CheckLines($"card:{c.id}/lines", c.lines);
+
             if (db.catastrophes.Count == 0) Err("content", "нет катастроф");
             if (db.bunkers.Count == 0) Err("content", "нет бункеров");
             return errors;

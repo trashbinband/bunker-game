@@ -166,3 +166,39 @@ dotnet run --project Game/BunkerSim -c Release -- Game/Content 500 10 --sample  
 `Game/BunkerCore` — чистый C# 9 / .NET Standard 2.1 без UnityEngine. В Unity:
 папку исходников подключить в `Assets/Scripts/Core` (или как `.asmdef`), пакет
 `com.unity.nuget.newtonsoft-json`, `Game/Content` → `Assets/StreamingAssets/Content`.
+
+---
+
+## 9. Шаблоны эпилога (`narration.json`)
+Рассказчик `TemplateNarrator` превращает факты расчёта в историю по месяцам без ИИ.
+Каждый факт — несколько вариантов фраз; выбор зависит от seed, повторы внутри одной истории исключены.
+
+```json
+"facts": {
+  "medicine": {
+    "met":    { "ru": ["{who} лечил{a} всех: от ожогов до воспаления — и никто не умер от ран."] },
+    "failed": { "ru": ["Врача не было. Простая царапина становилась приговором."] }
+  },
+  "fertility": { "phase": "late", "met": { "ru": ["В бункере родился ребёнок…"] } }
+}
+```
+| Ключ | Описание |
+|---|---|
+| `facts.<id>` | id потребности/угрозы из таблицы весов: `met` / `partial` / `failed` / `threat`, `phase` (early/middle/late) |
+| `intro`, `introByCatastrophe` | Вступление (общее и под конкретную катастрофу) |
+| `connectors` | Связки между фразами: `and`, `but`, `but_good`, `worse` |
+| `verdicts` | Финал по проценту выживания (`min`) |
+| `monthLabel`, `startLabel`, `personFormat`, `and` | Подписи и формат «Игрок 3 (хирург)» |
+
+Фразы карт (`lines` в карточке) и судьбы изгнанных (`rules.json → outsideSurvived/outsideDied`) — в том же формате.
+Если для факта нет шаблона, берётся `ok`/`fail`/`text` из таблицы весов.
+
+**Подстановки:** `{who}` — главный, кто дал тег («Игрок 3 (хирург)»); `{player}` — конкретный персонаж;
+`{survivors}`, `{catastrophe}`, `{bunker}`, `{months}`, `{survival}`.
+
+**Род и число:** `{a}` → "" / "а" / "и" (он / она / они), `{he}` → он / она / они.
+Пишите глаголы, у которых прошедшее время правильное на -л: «лечил{a}», «построил{a}».
+Неправильные («нёс», «шёл», «нашёл») и возвратные («-ся») не подходят — переформулируйте.
+Имя (`{who}`, `{player}`) лучше ставить в начало предложения: никнеймы не склоняются.
+
+Проверить истории: `dotnet run --project Game/BunkerSim -c Release -- Game/Content 1 10 --story=7 --story=21`.

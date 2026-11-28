@@ -43,6 +43,7 @@ namespace Bunker.Data
                     {
                         case "tags.json": AddAll(db.tags, Parse<List<TagDef>>(json), t => t.id, name); break;
                         case "rules.json": db.rules = Parse<RulesDef>(json); break;
+                        case "narration.json": db.narration = Parse<Bunker.Narration.NarrationDef>(json); break;
                         case "catastrophes.json": AddAll(db.catastrophes, Parse<List<CatastropheDef>>(json), c => c.id, name); break;
                         case "bunkers.json": AddAll(db.bunkers, Parse<List<BunkerDef>>(json), b => b.id, name); break;
                         case "features.json": AddAll(db.features, Parse<List<BunkerFeatureDef>>(json), f => f.id, name); break;

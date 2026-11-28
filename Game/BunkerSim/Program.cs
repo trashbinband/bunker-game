@@ -6,6 +6,7 @@
 using Bunker.Data;
 using Bunker.Gameplay;
 using Bunker.Scoring;
+using Bunker.Narration;
 
 var dir = args.Length > 0 && !args[0].StartsWith("--") ? args[0] : FindContent();
 int games = args.Length > 1 && int.TryParse(args[1], out var g) ? g : 1000;
@@ -76,6 +77,8 @@ foreach (var kv in tagImpact.OrderBy(k => k.Value.sum / Math.Max(1, k.Value.n)))
     Console.WriteLine($"  {kv.Key,-16} {kv.Value.sum / kv.Value.n,6:F1}   в {kv.Value.n} партиях");
 
 if (sample) PrintSample(db, names);
+foreach (var a in args.Where(a => a.StartsWith("--story=")))
+    PrintStory(db, names, ulong.Parse(a.Substring(8)));
 return 0;
 
 static void PrintSample(ContentDb db, List<string> names)
@@ -99,6 +102,21 @@ static void PrintSample(ContentDb db, List<string> names)
     }
     Console.WriteLine("Изгнанные:");
     foreach (var e in r.exiled) Console.WriteLine($"  {m.players[e.playerIndex].playerName}: шанс {e.chance}% → {(e.survived ? "выжил" : "погиб")}");
+}
+
+static void PrintStory(ContentDb db, List<string> names, ulong seed)
+{
+    var m = MatchSetup.Create(db, seed, names);
+    // случайная группа выживших (как будто игроки голосовали наугад)
+    var chosen = new List<Character>(); var pool = m.players.ToList();
+    var rng = new Rng(seed * 13);
+    while (chosen.Count < m.seats) { var c = rng.Pick(pool); chosen.Add(c); pool.Remove(c); }
+    var r = SurvivalCalculator.Calculate(db, m, chosen, pool, m.roundEvents.Count);
+    var story = new TemplateNarrator().Tell(db, m, chosen, r, "ru");
+    Console.WriteLine($"\n═══ ЭПИЛОГ (seed {seed}, {m.catastrophe.name.Get("ru")}, {r.survival}%) ═══");
+    foreach (var p in story.paragraphs) Console.WriteLine($"\n— {p.label} —\n{p.text}");
+    Console.WriteLine($"\n{story.verdict}\n\nТе, кого выставили за дверь:");
+    foreach (var e in story.exiles) Console.WriteLine("  • " + e);
 }
 
 static string FindContent()
