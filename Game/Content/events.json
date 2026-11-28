@@ -216,5 +216,223 @@
     "needs": [],
     "threats": [],
     "notFirstRound": true
+  },
+  {
+    "id": "ev_cache",
+    "text": {
+      "ru": "За фальшстеной нашли тайник прежних хозяев: консервы и вода."
+    },
+    "tags": {
+      "food": 2,
+      "water": 1
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_tools_found",
+    "text": {
+      "ru": "В подсобке нашёлся ящик инструментов."
+    },
+    "tags": {
+      "engineering": 1
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_birthday",
+    "text": {
+      "ru": "Отметили день рождения одного из выживших — впервые все смеялись."
+    },
+    "tags": {
+      "instability": -1
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_aftershock",
+    "text": {
+      "ru": "Подземный толчок. По стене пошла трещина."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_aftershock",
+        "tag": "engineering",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Трещину залили и укрепили стену."
+        },
+        "fail": {
+          "ru": "Трещина росла. Часть бункера пришлось закрыть."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_stranger",
+    "text": {
+      "ru": "У двери раненый незнакомец. Он просит впустить."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_stranger",
+        "tag": "medicine",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Незнакомца осмотрели, вылечили — и он остался полезным членом группы."
+        },
+        "fail": {
+          "ru": "Незнакомец умер у двери. Об этом старались не вспоминать."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_cold",
+    "text": {
+      "ru": "Отопление отказало. Изо рта идёт пар."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_cold",
+        "tag": "engineering",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Отопление запустили, пока никто не заболел."
+        },
+        "fail": {
+          "ru": "Холод пробирал до костей. Начались простуды."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_drone",
+    "text": {
+      "ru": "Над входом кружит что-то металлическое. Оно ищет людей."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_drone",
+        "tag": "communication",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Сигналы бункера заглушили — дрон улетел ни с чем."
+        },
+        "fail": {
+          "ru": "Дрон засёк бункер. С тех пор он возвращался каждую ночь."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_ash_intake",
+    "text": {
+      "ru": "Воздухозаборник забило пеплом и пылью."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_ash_intake",
+        "tag": "engineering",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Воздухозаборник прочистили."
+        },
+        "fail": {
+          "ru": "Воздух стал густым и серым."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "ev_ash_intake",
+        "tag": "respiratory",
+        "weight": 4,
+        "text": {
+          "ru": "Пыль в воздухе душила тех, у кого слабые лёгкие."
+        },
+        "max": 8
+      }
+    ],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_quarrel",
+    "text": {
+      "ru": "Вспыхнула ссора из-за пайков."
+    },
+    "tags": {
+      "conflict": 1
+    },
+    "needs": [],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_injury",
+    "text": {
+      "ru": "Несчастный случай: кто-то сорвался с лестницы и сломал ногу."
+    },
+    "tags": {
+      "care_burden": 1
+    },
+    "needs": [],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_infected",
+    "text": {
+      "ru": "У входа следы. Кто-то бродит рядом с бункером по ночам."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_infected",
+        "tag": "defense",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Ночного гостя отогнали — больше он не возвращался."
+        },
+        "fail": {
+          "ru": "Ночные визиты не прекращались. Спали по очереди."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_crops_die",
+    "text": {
+      "ru": "Урожай в оранжерее погиб за одну ночь."
+    },
+    "tags": {
+      "farming": -1
+    },
+    "needs": [],
+    "threats": [],
+    "notFirstRound": true
   }
 ]

@@ -89,6 +89,7 @@ namespace Bunker.Data
                 var w = $"catastrophe:{c.id}";
                 CheckText(w, c.name, "name"); CheckText(w, c.intro, "intro");
                 CheckRange(w, c.durationMonths, "durationMonths");
+                CheckTags(w, c.tags);
                 CheckNeeds(w, c.needs); CheckThreats(w, c.threats);
                 CheckTags($"{w}/outside", c.outside?.tagBonus);
                 foreach (var e in c.events)

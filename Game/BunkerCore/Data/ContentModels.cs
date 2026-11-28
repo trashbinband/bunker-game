@@ -133,6 +133,8 @@ namespace Bunker.Data
         public LocText name;
         public LocText intro;
         public int[] durationMonths;   // [min, max]
+        /// <summary>Окружение, которое создаёт катастрофа: {"dark": 1} при вечной ночи.</summary>
+        public TagSet tags = new TagSet();
         public List<NeedDef> needs = new List<NeedDef>();
         public List<ThreatDef> threats = new List<ThreatDef>();
         public List<string> events = new List<string>();

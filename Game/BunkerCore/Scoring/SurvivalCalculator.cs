@@ -47,7 +47,7 @@ namespace Bunker.Scoring
     /// Детерминированный расчёт исхода партии.
     ///
     /// 1. Теги группы = теги всех выживших (все карты, в т.ч. закрытые, + биология)
-    ///    + базовые запасы бункера + его особенности + теги сыгранных событий.
+    ///    + базовые запасы бункера + его особенности + окружение катастрофы + теги сыгранных событий.
     /// 2. Потребности (общие + катастрофы + событий): нужно amount (× число выживших, если perPerson).
     ///    Есть = тег + Σ заменители × factor. Покрытие = min(1, есть/нужно).
     ///    needsScore = 100 × Σ(weight × покрытие) / Σ weight.
@@ -78,6 +78,7 @@ namespace Bunker.Scoring
                 personTags.Select(kv => (idx: kv.Key, v: parts.Sum(p => Math.Max(0, kv.Value.Of(p.tag)) * p.factor)))
                           .Where(x => x.v > 0).OrderByDescending(x => x.v).ThenBy(x => x.idx).Select(x => x.idx).ToList();
             tags.AddAll(match.bunker.tags);
+            tags.AddAll(match.catastrophe.tags);
             foreach (var f in match.features) tags.AddAll(f.tags);
             foreach (var e in events) tags.AddAll(e.tags);
             res.groupTags = tags;

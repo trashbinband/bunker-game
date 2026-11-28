@@ -214,5 +214,1699 @@
         "defense": 3
       }
     }
+  },
+  {
+    "id": "cat_asteroid",
+    "name": {
+      "ru": "Падение астероида"
+    },
+    "intro": {
+      "ru": "Астероид упал в океан. Цунами смыли побережья, а пыль закрыла солнце. Ударная зима продлится годы."
+    },
+    "durationMonths": [
+      24,
+      48
+    ],
+    "needs": [
+      {
+        "id": "ast_filters",
+        "tag": "engineering",
+        "amount": 2,
+        "weight": 12,
+        "ok": {
+          "ru": "Фильтры не пропускали пыль, воздух оставался чистым."
+        },
+        "fail": {
+          "ru": "Пыль просачивалась везде — воздух стал серым."
+        }
+      },
+      {
+        "id": "ast_food",
+        "tag": "farming",
+        "amount": 2,
+        "weight": 12,
+        "ok": {
+          "ru": "Без солнца урожай растили под лампами — и он был."
+        },
+        "fail": {
+          "ru": "Без солнца ничего не росло. Запасы таяли."
+        },
+        "minMonths": 24
+      }
+    ],
+    "threats": [
+      {
+        "id": "ast_dust",
+        "tag": "respiratory",
+        "weight": 5,
+        "text": {
+          "ru": "Космическая пыль оседала в лёгких."
+        },
+        "max": 10
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_ash_intake",
+      "ev_cold",
+      "ev_crops_die",
+      "ev_signal"
+    ],
+    "outside": {
+      "baseChance": 12,
+      "tagBonus": {
+        "survival": 10,
+        "defense": 4
+      }
+    }
+  },
+  {
+    "id": "cat_volcano",
+    "name": {
+      "ru": "Извержение супервулкана"
+    },
+    "intro": {
+      "ru": "Проснулся супервулкан. Пепел накрыл полконтинента, небо стало серым, урожаи погибли."
+    },
+    "durationMonths": [
+      24,
+      60
+    ],
+    "needs": [
+      {
+        "id": "vol_filters",
+        "tag": "engineering",
+        "amount": 3,
+        "weight": 15,
+        "ok": {
+          "ru": "Пепел оставался снаружи: фильтры меняли вовремя."
+        },
+        "fail": {
+          "ru": "Пепел забивал всё: фильтры, лёгкие, еду."
+        }
+      },
+      {
+        "id": "vol_med",
+        "tag": "medicine",
+        "amount": 2,
+        "weight": 8,
+        "ok": {
+          "ru": "Ожоги и кашель лечили — никто не задохнулся."
+        },
+        "fail": {
+          "ru": "Кашель не прекращался. Лекарств не хватало."
+        },
+        "substitutes": [
+          {
+            "tag": "medsupplies",
+            "factor": 0.5
+          }
+        ]
+      }
+    ],
+    "threats": [
+      {
+        "id": "vol_ash",
+        "tag": "respiratory",
+        "weight": 8,
+        "text": {
+          "ru": "Вулканический пепел медленно убивал тех, у кого слабые лёгкие."
+        },
+        "max": 16
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_ash_intake",
+      "ev_aftershock",
+      "ev_water_leak",
+      "ev_crops_die"
+    ],
+    "outside": {
+      "baseChance": 8,
+      "tagBonus": {
+        "survival": 10,
+        "medicine": 4
+      }
+    }
+  },
+  {
+    "id": "cat_rage",
+    "name": {
+      "ru": "Вирус «Ярость»"
+    },
+    "intro": {
+      "ru": "Новый вирус превращает людей в агрессивных безумцев. Они не чувствуют боли и нападают на всех живых."
+    },
+    "durationMonths": [
+      12,
+      30
+    ],
+    "needs": [
+      {
+        "id": "rage_defense",
+        "tag": "defense",
+        "amount": 3,
+        "weight": 16,
+        "ok": {
+          "ru": "Бункер держал оборону. Ни один заражённый не прорвался."
+        },
+        "fail": {
+          "ru": "Заражённые ломились в дверь каждую ночь. Однажды они прорвались."
+        }
+      },
+      {
+        "id": "rage_med",
+        "tag": "medicine",
+        "amount": 2,
+        "weight": 8,
+        "ok": {
+          "ru": "Укушенных вовремя изолировали и лечили."
+        },
+        "fail": {
+          "ru": "Царапину сочли пустяком. Это было ошибкой."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "rage_contagion",
+        "tag": "contagion",
+        "weight": 12,
+        "text": {
+          "ru": "Вирус оказался внутри. Последние недели были кошмаром."
+        },
+        "max": 36
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_infected",
+      "ev_voices",
+      "ev_stranger",
+      "ev_signal"
+    ],
+    "outside": {
+      "baseChance": 5,
+      "tagBonus": {
+        "defense": 12,
+        "survival": 8
+      }
+    }
+  },
+  {
+    "id": "cat_ai",
+    "name": {
+      "ru": "Восстание ИИ «Страж»"
+    },
+    "intro": {
+      "ru": "Оборонная система «Страж» решила, что угроза — это люди. Дроны и роботы прочёсывают города."
+    },
+    "durationMonths": [
+      18,
+      48
+    ],
+    "needs": [
+      {
+        "id": "ai_jam",
+        "tag": "communication",
+        "amount": 3,
+        "weight": 12,
+        "ok": {
+          "ru": "Все сигналы бункера глушили — машины его так и не нашли."
+        },
+        "fail": {
+          "ru": "Бункер «светился» в эфире. Машины пришли на сигнал."
+        }
+      },
+      {
+        "id": "ai_eng",
+        "tag": "engineering",
+        "amount": 3,
+        "weight": 12,
+        "ok": {
+          "ru": "Электронику бункера отключили и заменили механикой."
+        },
+        "fail": {
+          "ru": "Умные системы бункера подчинились «Стражу»."
+        }
+      },
+      {
+        "id": "ai_science",
+        "tag": "science",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Нашли уязвимость в логике «Стража»."
+        },
+        "fail": {
+          "ru": "Против машин не было ни одной идеи."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "ai_paranoia",
+        "tag": "instability",
+        "weight": 5,
+        "text": {
+          "ru": "Каждый щелчок казался шагами робота. Паранойя съедала людей."
+        },
+        "max": 15
+      },
+      {
+        "id": "ai_traitor",
+        "tag": "conflict",
+        "weight": 3,
+        "text": {
+          "ru": "Кто-то предложил сдаться машинам. Бункер раскололся."
+        },
+        "max": 12
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_drone",
+      "ev_generator",
+      "ev_voices",
+      "ev_signal"
+    ],
+    "outside": {
+      "baseChance": 6,
+      "tagBonus": {
+        "survival": 10,
+        "engineering": 6,
+        "communication": 4
+      }
+    }
+  },
+  {
+    "id": "cat_aliens",
+    "name": {
+      "ru": "Вторжение пришельцев"
+    },
+    "intro": {
+      "ru": "Корабли висят над столицами. Связь отключена, армии разбиты. Пришельцы ищут выживших."
+    },
+    "durationMonths": [
+      12,
+      36
+    ],
+    "needs": [
+      {
+        "id": "al_defense",
+        "tag": "defense",
+        "amount": 2,
+        "weight": 12,
+        "ok": {
+          "ru": "Разведчиков пришельцев встретили огнём — и они отступили."
+        },
+        "fail": {
+          "ru": "Пришельцы нашли бункер. Ночами слышался гул над входом."
+        }
+      },
+      {
+        "id": "al_science",
+        "tag": "science",
+        "amount": 3,
+        "weight": 10,
+        "ok": {
+          "ru": "Поняли, как пришельцы находят людей, — и спрятались."
+        },
+        "fail": {
+          "ru": "Никто не понимал, чего хотят пришельцы и как от них прятаться."
+        }
+      },
+      {
+        "id": "al_radio",
+        "tag": "communication",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Связались с сопротивлением — знали, когда выходить."
+        },
+        "fail": {
+          "ru": "О победе сопротивления узнали последними."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "al_panic",
+        "tag": "instability",
+        "weight": 3,
+        "text": {
+          "ru": "Гул кораблей сводил с ума. Паника не отпускала."
+        },
+        "max": 12
+      },
+      {
+        "id": "al_lungs",
+        "tag": "respiratory",
+        "weight": 4,
+        "text": {
+          "ru": "Чужая атмосфера просачивалась внутрь — лёгкие не выдерживали."
+        },
+        "max": 8
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_drone",
+      "ev_signal",
+      "ev_voices",
+      "ev_generator"
+    ],
+    "outside": {
+      "baseChance": 8,
+      "tagBonus": {
+        "survival": 8,
+        "defense": 6,
+        "science": 4
+      }
+    }
+  },
+  {
+    "id": "cat_solar",
+    "name": {
+      "ru": "Солнечная супервспышка"
+    },
+    "intro": {
+      "ru": "Вспышка на Солнце сожгла всю электронику планеты. Нет света, связи, транспорта. Города погрузились в хаос."
+    },
+    "durationMonths": [
+      12,
+      24
+    ],
+    "needs": [
+      {
+        "id": "sol_craft",
+        "tag": "crafting",
+        "amount": 3,
+        "weight": 12,
+        "ok": {
+          "ru": "Всё нужное сделали руками — без единого чипа."
+        },
+        "fail": {
+          "ru": "Без электроники никто не умел ничего сделать руками."
+        }
+      },
+      {
+        "id": "sol_eng",
+        "tag": "engineering",
+        "amount": 3,
+        "weight": 10,
+        "ok": {
+          "ru": "Собрали механические насосы и ручной генератор."
+        },
+        "fail": {
+          "ru": "Насосы встали, вентиляция замерла."
+        }
+      },
+      {
+        "id": "sol_defense",
+        "tag": "defense",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Толпы мародёров бункер не тронули."
+        },
+        "fail": {
+          "ru": "Голодные толпы нашли бункер."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "sol_panic",
+        "tag": "instability",
+        "weight": 5,
+        "text": {
+          "ru": "Без света и связи нервы сдавали у самых неустойчивых."
+        },
+        "max": 15
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_generator",
+      "ev_voices",
+      "ev_cold",
+      "ev_water_leak"
+    ],
+    "outside": {
+      "baseChance": 25,
+      "tagBonus": {
+        "survival": 8,
+        "crafting": 6,
+        "farming": 4
+      }
+    },
+    "tags": {
+      "dark": 1
+    }
+  },
+  {
+    "id": "cat_iceage",
+    "name": {
+      "ru": "Новый ледниковый период"
+    },
+    "intro": {
+      "ru": "Тёплое течение остановилось. Зима пришла и не ушла: минус пятьдесят, снег по крыши."
+    },
+    "durationMonths": [
+      36,
+      72
+    ],
+    "needs": [
+      {
+        "id": "ice_heat",
+        "tag": "engineering",
+        "amount": 3,
+        "weight": 15,
+        "ok": {
+          "ru": "Отопление работало все годы — никто не замёрз."
+        },
+        "fail": {
+          "ru": "Отопление отказывало снова и снова. Холод забирал слабых."
+        }
+      },
+      {
+        "id": "ice_farm",
+        "tag": "farming",
+        "amount": 2,
+        "weight": 12,
+        "ok": {
+          "ru": "Теплица под лампами кормила всех годами."
+        },
+        "fail": {
+          "ru": "Запасы не рассчитаны на годы мерзлоты."
+        },
+        "minMonths": 24
+      },
+      {
+        "id": "ice_labor",
+        "tag": "labor",
+        "amount": 3,
+        "weight": 6,
+        "ok": {
+          "ru": "Снег от входа расчищали каждый день — дверь не замело."
+        },
+        "fail": {
+          "ru": "Вход замело. Однажды дверь не открылась."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "ice_frail",
+        "tag": "care_burden",
+        "weight": 4,
+        "text": {
+          "ru": "Холод добивал стариков и больных."
+        },
+        "max": 12
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_cold",
+      "ev_generator",
+      "ev_crops_die",
+      "ev_signal"
+    ],
+    "outside": {
+      "baseChance": 5,
+      "tagBonus": {
+        "survival": 12,
+        "crafting": 4
+      }
+    }
+  },
+  {
+    "id": "cat_heat",
+    "name": {
+      "ru": "Пекло"
+    },
+    "intro": {
+      "ru": "Парниковый эффект вышел из-под контроля. Днём плюс шестьдесят, реки пересохли, города горят."
+    },
+    "durationMonths": [
+      24,
+      48
+    ],
+    "needs": [
+      {
+        "id": "heat_water",
+        "tag": "water",
+        "amount": 2,
+        "weight": 18,
+        "ok": {
+          "ru": "Воды хватило даже в самое пекло."
+        },
+        "fail": {
+          "ru": "Жажда была страшнее жары."
+        },
+        "perPerson": true,
+        "substitutes": [
+          {
+            "tag": "engineering",
+            "factor": 1.5
+          }
+        ]
+      },
+      {
+        "id": "heat_cool",
+        "tag": "engineering",
+        "amount": 2,
+        "weight": 10,
+        "ok": {
+          "ru": "Систему охлаждения удалось сохранить."
+        },
+        "fail": {
+          "ru": "Охлаждение отказало. Внутри стало как в печи."
+        }
+      },
+      {
+        "id": "heat_med",
+        "tag": "medicine",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Тепловые удары лечили вовремя."
+        },
+        "fail": {
+          "ru": "Тепловой удар убивал за часы."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "heat_frail",
+        "tag": "care_burden",
+        "weight": 4,
+        "text": {
+          "ru": "Жара добивала стариков и больных."
+        },
+        "max": 12
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_water_leak",
+      "ev_generator",
+      "ev_crops_die",
+      "ev_voices"
+    ],
+    "outside": {
+      "baseChance": 6,
+      "tagBonus": {
+        "survival": 10
+      }
+    }
+  },
+  {
+    "id": "cat_chemical",
+    "name": {
+      "ru": "Химическая катастрофа"
+    },
+    "intro": {
+      "ru": "Взрыв на химкомбинате. Ядовитое облако накрыло город и медленно расползается по региону."
+    },
+    "durationMonths": [
+      6,
+      18
+    ],
+    "needs": [
+      {
+        "id": "chem_filters",
+        "tag": "engineering",
+        "amount": 2,
+        "weight": 14,
+        "ok": {
+          "ru": "Герметичность бункера не подвела — газ остался снаружи."
+        },
+        "fail": {
+          "ru": "Газ просачивался сквозь щели."
+        }
+      },
+      {
+        "id": "chem_science",
+        "tag": "science",
+        "amount": 1,
+        "weight": 10,
+        "ok": {
+          "ru": "Определили, что за газ, и как от него защищаться."
+        },
+        "fail": {
+          "ru": "Никто не знал, что за яд снаружи и когда выходить."
+        }
+      },
+      {
+        "id": "chem_med",
+        "tag": "medicine",
+        "amount": 2,
+        "weight": 10,
+        "ok": {
+          "ru": "Отравления лечили — все выжили."
+        },
+        "fail": {
+          "ru": "Отравления лечить было нечем."
+        },
+        "substitutes": [
+          {
+            "tag": "medsupplies",
+            "factor": 0.5
+          }
+        ]
+      }
+    ],
+    "threats": [
+      {
+        "id": "chem_lungs",
+        "tag": "respiratory",
+        "weight": 8,
+        "text": {
+          "ru": "Остатки газа добили тех, у кого больные лёгкие."
+        },
+        "max": 16
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_ash_intake",
+      "ev_stranger",
+      "ev_water_leak",
+      "ev_signal"
+    ],
+    "outside": {
+      "baseChance": 20,
+      "tagBonus": {
+        "survival": 6,
+        "science": 6,
+        "medicine": 4
+      }
+    }
+  },
+  {
+    "id": "cat_spores",
+    "name": {
+      "ru": "Споровая чума"
+    },
+    "intro": {
+      "ru": "Грибок из оттаявшей вечной мерзлоты. Споры в воздухе, плесень пожирает посевы и лёгкие."
+    },
+    "durationMonths": [
+      18,
+      36
+    ],
+    "needs": [
+      {
+        "id": "spo_science",
+        "tag": "science",
+        "amount": 2,
+        "weight": 14,
+        "ok": {
+          "ru": "Нашли фунгицид, который убивал грибок."
+        },
+        "fail": {
+          "ru": "Против грибка не было никакого средства."
+        }
+      },
+      {
+        "id": "spo_filters",
+        "tag": "engineering",
+        "amount": 2,
+        "weight": 12,
+        "ok": {
+          "ru": "Споры не проникли в бункер."
+        },
+        "fail": {
+          "ru": "Споры проникли внутрь — плесень проросла по стенам."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "spo_lungs",
+        "tag": "respiratory",
+        "weight": 6,
+        "text": {
+          "ru": "Споры поселились в лёгких самых слабых."
+        },
+        "max": 12
+      },
+      {
+        "id": "spo_dirt",
+        "tag": "unsanitary",
+        "weight": 6,
+        "text": {
+          "ru": "Плесень расползалась по сырым углам."
+        },
+        "max": 12
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_mold",
+      "ev_crops_die",
+      "ev_fever",
+      "ev_ash_intake"
+    ],
+    "outside": {
+      "baseChance": 6,
+      "tagBonus": {
+        "survival": 8,
+        "science": 5,
+        "medicine": 5
+      }
+    }
+  },
+  {
+    "id": "cat_war",
+    "name": {
+      "ru": "Третья мировая"
+    },
+    "intro": {
+      "ru": "Война без ядерного оружия, но без правил: бомбёжки, блокады, голод. Фронт проходит через город."
+    },
+    "durationMonths": [
+      12,
+      36
+    ],
+    "needs": [
+      {
+        "id": "war_defense",
+        "tag": "defense",
+        "amount": 3,
+        "weight": 12,
+        "ok": {
+          "ru": "Бункер не тронули ни солдаты, ни мародёры."
+        },
+        "fail": {
+          "ru": "Солдаты нашли бункер и забрали всё ценное."
+        }
+      },
+      {
+        "id": "war_med",
+        "tag": "medicine",
+        "amount": 3,
+        "weight": 12,
+        "ok": {
+          "ru": "Раненых лечили, осколки доставали."
+        },
+        "fail": {
+          "ru": "Раненые умирали без помощи."
+        },
+        "substitutes": [
+          {
+            "tag": "medsupplies",
+            "factor": 0.5
+          }
+        ]
+      },
+      {
+        "id": "war_radio",
+        "tag": "communication",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "По радио знали, где фронт, а где тишина."
+        },
+        "fail": {
+          "ru": "О перемирии узнали через месяц после него."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "war_nerves",
+        "tag": "instability",
+        "weight": 3,
+        "text": {
+          "ru": "Бомбёжки каждую ночь расшатывали нервы."
+        },
+        "max": 12
+      },
+      {
+        "id": "war_traitor",
+        "tag": "conflict",
+        "weight": 3,
+        "text": {
+          "ru": "Споры, за кого «наши», дошли до драк."
+        },
+        "max": 12
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_voices",
+      "ev_stranger",
+      "ev_aftershock",
+      "ev_signal"
+    ],
+    "outside": {
+      "baseChance": 15,
+      "tagBonus": {
+        "defense": 8,
+        "survival": 8,
+        "medicine": 4
+      }
+    }
+  },
+  {
+    "id": "cat_blight",
+    "name": {
+      "ru": "Мор урожая"
+    },
+    "intro": {
+      "ru": "Пчёлы вымерли за один сезон, а за ними — посевы. Мир голодает, и голодные опаснее любой болезни."
+    },
+    "durationMonths": [
+      24,
+      48
+    ],
+    "needs": [
+      {
+        "id": "bl_farm",
+        "tag": "farming",
+        "amount": 3,
+        "weight": 18,
+        "ok": {
+          "ru": "Опыляли вручную, кисточкой — и урожай был."
+        },
+        "fail": {
+          "ru": "Ни одно растение не дало плодов."
+        }
+      },
+      {
+        "id": "bl_defense",
+        "tag": "defense",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Голодные толпы обходили бункер стороной."
+        },
+        "fail": {
+          "ru": "Голодные пришли за едой. Отбиться не удалось."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "bl_conflict",
+        "tag": "conflict",
+        "weight": 3,
+        "text": {
+          "ru": "Голод делал людей злыми. Ссоры вспыхивали из-за крошек."
+        },
+        "max": 12
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_crops_die",
+      "ev_voices",
+      "ev_flood",
+      "ev_seeds"
+    ],
+    "outside": {
+      "baseChance": 12,
+      "tagBonus": {
+        "survival": 8,
+        "farming": 6,
+        "defense": 4
+      }
+    }
+  },
+  {
+    "id": "cat_poles",
+    "name": {
+      "ru": "Смена магнитных полюсов"
+    },
+    "intro": {
+      "ru": "Магнитное поле Земли ослабло. Космическая радиация бьёт по поверхности, компасы и спутники сошли с ума."
+    },
+    "durationMonths": [
+      18,
+      40
+    ],
+    "needs": [
+      {
+        "id": "pol_med",
+        "tag": "medicine",
+        "amount": 2,
+        "weight": 12,
+        "ok": {
+          "ru": "Лучевую болезнь лечили и предупреждали."
+        },
+        "fail": {
+          "ru": "Лучевая болезнь медленно подтачивала всех."
+        },
+        "substitutes": [
+          {
+            "tag": "medsupplies",
+            "factor": 0.5
+          }
+        ]
+      },
+      {
+        "id": "pol_science",
+        "tag": "science",
+        "amount": 3,
+        "weight": 10,
+        "ok": {
+          "ru": "Рассчитали, когда поле восстановится."
+        },
+        "fail": {
+          "ru": "Никто не знал, когда снаружи станет безопасно."
+        }
+      },
+      {
+        "id": "pol_eng",
+        "tag": "engineering",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Экранирование бункера держало радиацию."
+        },
+        "fail": {
+          "ru": "Радиация просачивалась сквозь потолок."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "pol_frail",
+        "tag": "care_burden",
+        "weight": 5,
+        "text": {
+          "ru": "Радиация била сильнее всего по слабым."
+        },
+        "max": 15
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_rad_spike",
+      "ev_generator",
+      "ev_signal",
+      "ev_crops_die"
+    ],
+    "outside": {
+      "baseChance": 10,
+      "tagBonus": {
+        "survival": 8,
+        "medicine": 6
+      }
+    }
+  },
+  {
+    "id": "cat_quake",
+    "name": {
+      "ru": "Великое землетрясение"
+    },
+    "intro": {
+      "ru": "Серия толчков силой в десять баллов. Города разрушены, линии снабжения оборваны. Толчки продолжаются."
+    },
+    "durationMonths": [
+      8,
+      20
+    ],
+    "needs": [
+      {
+        "id": "qk_eng",
+        "tag": "engineering",
+        "amount": 3,
+        "weight": 14,
+        "ok": {
+          "ru": "Стены бункера укрепили — толчки не страшны."
+        },
+        "fail": {
+          "ru": "После очередного толчка часть бункера обрушилась."
+        }
+      },
+      {
+        "id": "qk_med",
+        "tag": "medicine",
+        "amount": 3,
+        "weight": 12,
+        "ok": {
+          "ru": "Переломы и ушибы лечили — все поправились."
+        },
+        "fail": {
+          "ru": "Раненых под завалами лечить было некому."
+        },
+        "substitutes": [
+          {
+            "tag": "medsupplies",
+            "factor": 0.5
+          }
+        ]
+      },
+      {
+        "id": "qk_labor",
+        "tag": "labor",
+        "amount": 3,
+        "weight": 8,
+        "ok": {
+          "ru": "Завалы разобрали своими руками."
+        },
+        "fail": {
+          "ru": "Завалы так и остались — половина бункера была недоступна."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "qk_frail",
+        "tag": "care_burden",
+        "weight": 6,
+        "text": {
+          "ru": "Раненые и слабые не могли пережидать толчки сами — на уход уходили все силы."
+        },
+        "max": 18
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_aftershock",
+      "ev_water_leak",
+      "ev_injury",
+      "ev_stranger"
+    ],
+    "outside": {
+      "baseChance": 30,
+      "tagBonus": {
+        "survival": 6,
+        "medicine": 4,
+        "labor": 4
+      }
+    }
+  },
+  {
+    "id": "cat_greygoo",
+    "name": {
+      "ru": "Серая слизь"
+    },
+    "intro": {
+      "ru": "Нанороботы вырвались из лаборатории и превращают всё вокруг в однородную серую массу."
+    },
+    "durationMonths": [
+      18,
+      48
+    ],
+    "needs": [
+      {
+        "id": "goo_science",
+        "tag": "science",
+        "amount": 3,
+        "weight": 16,
+        "ok": {
+          "ru": "Нашли частоту, которая останавливает нанороботов."
+        },
+        "fail": {
+          "ru": "Против наномашин не было ни одной идеи."
+        }
+      },
+      {
+        "id": "goo_eng",
+        "tag": "engineering",
+        "amount": 3,
+        "weight": 12,
+        "ok": {
+          "ru": "Электромагнитный барьер у двери держал слизь снаружи."
+        },
+        "fail": {
+          "ru": "Слизь медленно разъедала дверь."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "goo_panic",
+        "tag": "instability",
+        "weight": 5,
+        "text": {
+          "ru": "Серая масса за дверью снилась каждую ночь."
+        },
+        "max": 15
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_generator",
+      "ev_aftershock",
+      "ev_signal",
+      "ev_drone"
+    ],
+    "outside": {
+      "baseChance": 3,
+      "tagBonus": {
+        "science": 8,
+        "survival": 6
+      }
+    }
+  },
+  {
+    "id": "cat_collapse",
+    "name": {
+      "ru": "Великий распад"
+    },
+    "intro": {
+      "ru": "Деньги обесценились, правительства пали, банды делят города. Никакой катастрофы — просто цивилизация кончилась."
+    },
+    "durationMonths": [
+      12,
+      36
+    ],
+    "needs": [
+      {
+        "id": "col_defense",
+        "tag": "defense",
+        "amount": 3,
+        "weight": 14,
+        "ok": {
+          "ru": "Банды знали: этот бункер лучше не трогать."
+        },
+        "fail": {
+          "ru": "Банда взяла бункер штурмом."
+        }
+      },
+      {
+        "id": "col_lead",
+        "tag": "leadership",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "В бункере был закон и порядок."
+        },
+        "fail": {
+          "ru": "Внутри бункера началось то же, что и снаружи."
+        },
+        "substitutes": [
+          {
+            "tag": "psychology",
+            "factor": 1.0
+          }
+        ]
+      },
+      {
+        "id": "col_farm",
+        "tag": "farming",
+        "amount": 2,
+        "weight": 10,
+        "ok": {
+          "ru": "Своя еда — своя свобода."
+        },
+        "fail": {
+          "ru": "Запасы кончились, а растить никто не умел."
+        },
+        "minMonths": 18
+      }
+    ],
+    "threats": [
+      {
+        "id": "col_conflict",
+        "tag": "conflict",
+        "weight": 3,
+        "text": {
+          "ru": "Анархия снаружи просочилась внутрь."
+        },
+        "max": 12
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_voices",
+      "ev_infected",
+      "ev_stranger",
+      "ev_quarrel"
+    ],
+    "outside": {
+      "baseChance": 20,
+      "tagBonus": {
+        "defense": 8,
+        "survival": 6,
+        "leadership": 4
+      }
+    }
+  },
+  {
+    "id": "cat_moon",
+    "name": {
+      "ru": "Раскол Луны"
+    },
+    "intro": {
+      "ru": "Луна раскололась. Обломки падают на Землю метеоритным дождём, а приливы сошли с ума."
+    },
+    "durationMonths": [
+      24,
+      60
+    ],
+    "needs": [
+      {
+        "id": "moon_eng",
+        "tag": "engineering",
+        "amount": 3,
+        "weight": 14,
+        "ok": {
+          "ru": "Своды бункера выдержали удары."
+        },
+        "fail": {
+          "ru": "Удар метеорита пробил верхний ярус."
+        }
+      },
+      {
+        "id": "moon_radio",
+        "tag": "communication",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Знали по радио, когда метеоритный дождь стихает."
+        },
+        "fail": {
+          "ru": "Не знали, когда безопасно выходить."
+        }
+      },
+      {
+        "id": "moon_farm",
+        "tag": "farming",
+        "amount": 2,
+        "weight": 10,
+        "ok": {
+          "ru": "Своя оранжерея кормила годами."
+        },
+        "fail": {
+          "ru": "Запасы не рассчитаны на такие сроки."
+        },
+        "minMonths": 24
+      }
+    ],
+    "threats": [
+      {
+        "id": "moon_nerves",
+        "tag": "instability",
+        "weight": 3,
+        "text": {
+          "ru": "Грохот падающих обломков сводил с ума."
+        },
+        "max": 12
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_aftershock",
+      "ev_flood",
+      "ev_signal",
+      "ev_generator"
+    ],
+    "outside": {
+      "baseChance": 6,
+      "tagBonus": {
+        "survival": 10,
+        "defense": 2
+      }
+    }
+  },
+  {
+    "id": "cat_night",
+    "name": {
+      "ru": "Вечная ночь"
+    },
+    "intro": {
+      "ru": "Солнце потускнело. Учёные не знают почему. На Земле вечные сумерки и мороз."
+    },
+    "durationMonths": [
+      24,
+      60
+    ],
+    "needs": [
+      {
+        "id": "night_farm",
+        "tag": "farming",
+        "amount": 3,
+        "weight": 15,
+        "ok": {
+          "ru": "Под лампами росло всё, что нужно."
+        },
+        "fail": {
+          "ru": "Без солнца не росло ничего."
+        },
+        "minMonths": 12
+      },
+      {
+        "id": "night_psy",
+        "tag": "psychology",
+        "amount": 2,
+        "weight": 10,
+        "ok": {
+          "ru": "Жизнь без солнца не сломала никого."
+        },
+        "fail": {
+          "ru": "Вечная тьма сломала людей."
+        },
+        "substitutes": [
+          {
+            "tag": "leadership",
+            "factor": 1.0
+          }
+        ]
+      },
+      {
+        "id": "night_heat",
+        "tag": "engineering",
+        "amount": 2,
+        "weight": 10,
+        "ok": {
+          "ru": "В бункере было тепло, несмотря на мороз."
+        },
+        "fail": {
+          "ru": "Холод пробирал до костей."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "night_dark",
+        "tag": "nyctophobia",
+        "weight": 8,
+        "text": {
+          "ru": "Вечная тьма стала пыткой для тех, кто боится темноты."
+        },
+        "max": 16
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_cold",
+      "ev_generator",
+      "ev_crops_die",
+      "ev_signal"
+    ],
+    "outside": {
+      "baseChance": 5,
+      "tagBonus": {
+        "survival": 10,
+        "crafting": 4
+      }
+    },
+    "tags": {
+      "dark": 1
+    }
+  },
+  {
+    "id": "cat_swarm",
+    "name": {
+      "ru": "Рой"
+    },
+    "intro": {
+      "ru": "Мутировавшая саранча размером с ладонь. Тучи насекомых пожирают поля, скот — и людей."
+    },
+    "durationMonths": [
+      12,
+      30
+    ],
+    "needs": [
+      {
+        "id": "sw_defense",
+        "tag": "defense",
+        "amount": 2,
+        "weight": 12,
+        "ok": {
+          "ru": "Рой ни разу не пробился внутрь."
+        },
+        "fail": {
+          "ru": "Насекомые пробились через вентиляцию."
+        }
+      },
+      {
+        "id": "sw_farm",
+        "tag": "farming",
+        "amount": 2,
+        "weight": 10,
+        "ok": {
+          "ru": "Оранжерея под землёй была спрятана от роя."
+        },
+        "fail": {
+          "ru": "Рой уничтожил все запасы еды снаружи и внутри."
+        }
+      },
+      {
+        "id": "sw_science",
+        "tag": "science",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Нашли запах, который отпугивал рой."
+        },
+        "fail": {
+          "ru": "Против роя не было средства."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "sw_dirt",
+        "tag": "unsanitary",
+        "weight": 5,
+        "text": {
+          "ru": "Мёртвые насекомые гнили в вентиляции."
+        },
+        "max": 10
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_crops_die",
+      "ev_rats",
+      "ev_ash_intake",
+      "ev_voices"
+    ],
+    "outside": {
+      "baseChance": 8,
+      "tagBonus": {
+        "survival": 8,
+        "defense": 4
+      }
+    }
+  },
+  {
+    "id": "cat_gamma",
+    "name": {
+      "ru": "Гамма-всплеск"
+    },
+    "intro": {
+      "ru": "Взрыв звезды в нашей галактике выжег озоновый слой. Ультрафиолет убивает всё живое на поверхности."
+    },
+    "durationMonths": [
+      24,
+      60
+    ],
+    "needs": [
+      {
+        "id": "gam_med",
+        "tag": "medicine",
+        "amount": 2,
+        "weight": 12,
+        "ok": {
+          "ru": "Ожоги лечили, рак ловили на ранних стадиях."
+        },
+        "fail": {
+          "ru": "Ожоги и опухоли лечить было нечем."
+        },
+        "substitutes": [
+          {
+            "tag": "medsupplies",
+            "factor": 0.5
+          }
+        ]
+      },
+      {
+        "id": "gam_farm",
+        "tag": "farming",
+        "amount": 2,
+        "weight": 12,
+        "ok": {
+          "ru": "Растения под лампами росли без ультрафиолета."
+        },
+        "fail": {
+          "ru": "Растения не росли, еда кончалась."
+        },
+        "minMonths": 18
+      },
+      {
+        "id": "gam_science",
+        "tag": "science",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Рассчитали, когда озоновый слой восстановится."
+        },
+        "fail": {
+          "ru": "Никто не знал, когда наружу можно будет выйти."
+        }
+      }
+    ],
+    "threats": [],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_rad_spike",
+      "ev_crops_die",
+      "ev_signal",
+      "ev_generator"
+    ],
+    "outside": {
+      "baseChance": 4,
+      "tagBonus": {
+        "survival": 8,
+        "medicine": 4
+      }
+    }
+  },
+  {
+    "id": "cat_redtide",
+    "name": {
+      "ru": "Красный прилив"
+    },
+    "intro": {
+      "ru": "Токсичные водоросли заполонили океаны и реки. Вода ядовита, воздух у побережий отравлен."
+    },
+    "durationMonths": [
+      18,
+      36
+    ],
+    "needs": [
+      {
+        "id": "rt_water",
+        "tag": "water",
+        "amount": 2,
+        "weight": 18,
+        "ok": {
+          "ru": "Чистой воды хватало: очищали каждую каплю."
+        },
+        "fail": {
+          "ru": "Чистая вода кончилась. Пить пришлось отравленную."
+        },
+        "perPerson": true,
+        "substitutes": [
+          {
+            "tag": "engineering",
+            "factor": 1.5
+          },
+          {
+            "tag": "science",
+            "factor": 1.0
+          }
+        ]
+      },
+      {
+        "id": "rt_med",
+        "tag": "medicine",
+        "amount": 2,
+        "weight": 10,
+        "ok": {
+          "ru": "Отравления лечили вовремя."
+        },
+        "fail": {
+          "ru": "Отравления косили одного за другим."
+        },
+        "substitutes": [
+          {
+            "tag": "medsupplies",
+            "factor": 0.5
+          }
+        ]
+      }
+    ],
+    "threats": [
+      {
+        "id": "rt_lungs",
+        "tag": "respiratory",
+        "weight": 5,
+        "text": {
+          "ru": "Токсичные испарения добивали тех, у кого слабые лёгкие."
+        },
+        "max": 10
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_cache",
+      "ev_tools_found",
+      "ev_water_leak",
+      "ev_flood",
+      "ev_fever",
+      "ev_signal"
+    ],
+    "outside": {
+      "baseChance": 10,
+      "tagBonus": {
+        "survival": 8,
+        "science": 4,
+        "medicine": 4
+      }
+    }
   }
 ]
