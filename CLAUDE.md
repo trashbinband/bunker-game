@@ -15,6 +15,7 @@
 | `Game/BunkerSim/` | Симулятор баланса и печать эпилогов |
 | `Art/` | Модели (FBX), текстуры, концепты; `Tools/Blender/` — скрипты, которые их генерируют |
 | `Unity/BunkerGame/` | Проект Unity (создаётся на компьютере владельца) |
+| `Unity/Setup/` | Заготовка для проекта: editor-скрипты, `MatchDebug`, скрипт `setup` (см. `Unity/Setup/README.md`) |
 
 ## Команды
 ```bash
@@ -29,10 +30,12 @@ dotnet run --project Game/BunkerSim -c Release -- Game/Content 1 10 --story=42 #
 - Проект: `Unity/BunkerGame`, Unity 6 LTS, шаблон Universal 3D (URP).
 - Ядро подключается как локальный пакет: в `Unity/BunkerGame/Packages/manifest.json` →
   `"com.bunker.core": "file:../../../Game/BunkerCore"`. Unity создаст `.meta` в `Game/BunkerCore` — их коммитим.
+- `Art/` тоже локальный пакет (`com.bunker.art`, `file:../../../Art`): модели берутся из `Packages/com.bunker.art/...`,
+  в `Assets` их не копируем.
 - В ядре **нельзя** использовать UnityEngine (`noEngineReferences: true`) и фичи новее C# 9
   (records, init-only, file-scoped namespace, `required`). Всё Unity-специфичное — в `Unity/BunkerGame/Assets/Scripts`.
 - Контент читается из `Game/Content`; в Unity его нужно копировать в `Assets/StreamingAssets/Content`
-  (editor-скрипт или шаг сборки), а не дублировать руками.
+  — это делает `ContentSync` (перед Play и сборкой), копия в git не хранится.
 - Модели: `Art/Models/*.fbx` (Y-вверх, пивот по центру на полу, текстура встроена; стиль — low-poly с фасками
   и плоским затенением, ориентир Firewatch). Сцена — «зал совета»: стол из досок, стулья, гермодверь, табло,
   радио, плакаты (см. `Art/Concept/`).
