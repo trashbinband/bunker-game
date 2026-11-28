@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Карточки персонажа — набросок</title>
+<style>
+:root{
+  --paper:#e8dab4; --paper2:#d9c79a; --ink:#3a2e24; --muted:#7a6a55; --red:#a8301f; --gold:#c9a24a;
+  --prof:#3f6b5c; --health:#9a2e25; --hobby:#b07a2a; --phobia:#5b4d6e; --bag:#6b4a2e; --secret:#262322; --bio:#4a5a6e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2b2622;font-family:"DejaVu Sans Condensed","DejaVu Sans",sans-serif;color:var(--ink);padding:36px 40px 44px;width:1600px}
+h1{font:700 30px "DejaVu Serif",serif;color:#e8dab4;letter-spacing:.06em}
+.sub{color:#b9a888;margin:6px 0 26px;font-size:16px}
+.row{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+.label{color:#b9a888;font-size:13px;text-align:center;margin-top:10px;letter-spacing:.04em}
+.card{width:252px;height:352px;border-radius:14px;position:relative;overflow:hidden;
+  background:radial-gradient(120% 90% at 30% 20%,var(--paper) 0%,var(--paper2) 75%,#c4ae7c 100%);
+  box-shadow:0 10px 24px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.15)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 40% at 80% 85%,rgba(120,80,30,.18),transparent 70%),
+             radial-gradient(40% 30% at 15% 70%,rgba(120,80,30,.12),transparent 70%);}
+.frame{position:absolute;inset:9px;border:2px solid var(--c);border-radius:9px}
+.band{position:absolute;left:9px;right:9px;top:9px;height:44px;background:var(--c);border-radius:7px 7px 0 0;
+  display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#f1e6c8}
+.cat{font:700 14px "DejaVu Sans Condensed",sans-serif;letter-spacing:.18em}
+.num{font:12px "DejaVu Sans Mono",monospace;opacity:.8}
+.icon{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:104px;height:104px;border-radius:50%;
+  background:rgba(255,255,255,.22);border:2px solid var(--c);display:flex;align-items:center;justify-content:center}
+.icon svg{width:62px;height:62px;fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.name{position:absolute;left:18px;right:18px;top:188px;text-align:center;font:700 25px/1.1 "DejaVu Serif",serif}
+.detail{position:absolute;left:18px;right:18px;top:224px;text-align:center;font-size:15px;color:var(--muted)}
+.rule{position:absolute;left:34px;right:34px;top:252px;border-top:1px dashed var(--muted);opacity:.7}
+.flavor{position:absolute;left:24px;right:24px;top:262px;text-align:center;font:italic 13px/1.35 "DejaVu Serif",serif;color:#5a4a3a}
+.foot{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.stamp{position:absolute;right:14px;top:312px;transform:rotate(-8deg);border:3px solid var(--red);color:var(--red);
+  font:700 11px "DejaVu Sans Condensed",sans-serif;letter-spacing:.12em;padding:2px 7px;border-radius:4px;opacity:.8;background:rgba(232,218,180,.6)}
+/* рубашка */
+.back{background:radial-gradient(110% 80% at 50% 35%,#5a2a22 0%,#3b1c17 70%,#2a1410 100%)}
+.back::after{background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 6px,transparent 6px 12px)}
+.back .frame{border-color:var(--gold);inset:10px}
+.back .frame2{position:absolute;inset:17px;border:1px solid rgba(201,162,74,.55);border-radius:6px}
+.back .emb{position:absolute;left:50%;top:86px;transform:translateX(-50%);width:130px;height:130px}
+.back .t1{position:absolute;left:0;right:0;top:232px;text-align:center;color:var(--gold);font:700 21px "DejaVu Serif",serif;letter-spacing:.14em}
+.back .t2{position:absolute;left:0;right:0;top:262px;text-align:center;color:#d8b968;font:700 30px "DejaVu Serif",serif}
+.back .t3{position:absolute;left:0;right:0;top:44px;text-align:center;color:#d8b968;font-size:11px;letter-spacing:.32em}
+.back .t4{position:absolute;left:0;right:0;bottom:36px;text-align:center;color:#b8964f;font-size:10px;letter-spacing:.3em}
+/* досье */
+.dossier{margin-top:34px;background:#3a332c;border-radius:12px;padding:20px 22px;width:1520px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.dossier h2{color:#e8dab4;font:700 18px "DejaVu Serif",serif;margin-bottom:4px}
+.dossier p{color:#b9a888;font-size:13px;margin-bottom:14px}
+.mini{display:flex;gap:12px}
+.m{width:190px;height:110px;border-radius:9px;position:relative;overflow:hidden;
+   background:radial-gradient(120% 90% at 30% 20%,var(--paper),var(--paper2));box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.m .b{height:24px;background:var(--c);color:#f1e6c8;font:700 10px "DejaVu Sans Condensed";letter-spacing:.16em;padding:6px 10px}
+.m .n{font:700 17px/1.15 "DejaVu Serif",serif;padding:10px 10px 0}
+.m .d{font-size:12px;color:var(--muted);padding:3px 10px}
+.m.hidden{background:radial-gradient(110% 80% at 50% 35%,#5a2a22,#2a1410)}
+.m.hidden .b{background:rgba(0,0,0,.25);color:#d8b968}
+.m.hidden .n{color:#d8b968;font-size:30px;text-align:center;padding-top:16px;letter-spacing:.2em}
+</style></head><body>
+<h1>КАРТОЧКИ ПЕРСОНАЖА — НАБРОСОК</h1>
+<div class="sub">Размер как у игральной карты (63×88). Цвет полосы — категория. Чисел и «силы» карты игрок не видит: ценность придётся доказывать словами.</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="emblem" viewBox="0 0 200 200">
+    <g fill="#c9a24a">
+      <path id="tooth" d="M92 6h16l4 22h-24z"/>
+      <use href="#tooth" transform="rotate(30 100 100)"/><use href="#tooth" transform="rotate(60 100 100)"/>
+      <use href="#tooth" transform="rotate(90 100 100)"/><use href="#tooth" transform="rotate(120 100 100)"/>
+      <use href="#tooth" transform="rotate(150 100 100)"/><use href="#tooth" transform="rotate(180 100 100)"/>
+      <use href="#tooth" transform="rotate(210 100 100)"/><use href="#tooth" transform="rotate(240 100 100)"/>
+      <use href="#tooth" transform="rotate(270 100 100)"/><use href="#tooth" transform="rotate(300 100 100)"/>
+      <use href="#tooth" transform="rotate(330 100 100)"/>
+    </g>
+    <circle cx="100" cy="100" r="76" fill="none" stroke="#c9a24a" stroke-width="12"/>
+    <circle cx="100" cy="100" r="50" fill="none" stroke="#c9a24a" stroke-width="7"/>
+    <g stroke="#c9a24a" stroke-width="7" stroke-linecap="round">
+      <line x1="50" y1="100" x2="150" y2="100"/><line x1="75" y1="57" x2="125" y2="143"/><line x1="125" y1="57" x2="75" y2="143"/>
+    </g>
+    <circle cx="100" cy="100" r="12" fill="#c9a24a"/>
+  </symbol>
+</defs></svg>
+
+<div class="row">
+  <div><div class="card back"><div class="frame"></div><div class="frame2"></div>
+    <div class="t3">ЛИЧНОЕ ДЕЛО</div>
+    <svg class="emb"><use href="#emblem"/></svg>
+    <div class="t1">УБЕЖИЩЕ</div><div class="t2">№ 7</div>
+    <div class="t4">НЕ ВСКРЫВАТЬ ДО СОВЕТА</div></div>
+    <div class="label">Рубашка (закрытая карта)</div></div>
+
+  <div><div class="card" style="--c:var(--prof)"><div class="frame"></div>
+    <div class="band"><span class="cat">ПРОФЕССИЯ</span><span class="num">№ 0147</span></div>
+    <div class="icon"><svg viewBox="0 0 64 64"><path d="M22 10h20v12h12v20H42v12H22V42H10V22h12z"/></svg></div>
+    <div class="name">Хирург</div><div class="detail">стаж 12 лет</div><div class="rule"></div>
+    <div class="flavor">«Скальпель, нитки, керосинка — и я вас соберу.»</div>
+    <div class="foot">УБЕЖИЩЕ № 7</div></div>
+    <div class="label">Профессия</div></div>
+
+  <div><div class="card" style="--c:var(--health)"><div class="frame"></div>
+    <div class="band"><span class="cat">ЗДОРОВЬЕ</span><span class="num">№ 0213</span></div>
+    <div class="icon"><svg viewBox="0 0 64 64"><path d="M32 54C14 40 8 31 8 22a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 9-6 18-24 32z"/><path d="M16 32h10l4-8 6 16 4-8h8"/></svg></div>
+    <div class="name">Астма</div><div class="detail">тяжёлая форма</div><div class="rule"></div>
+    <div class="flavor">Ингалятор — последний. Пыль — везде.</div>
+    <div class="stamp">ТРЕБУЕТ УХОДА</div></div>
+    <div class="label">Здоровье (с уровнем тяжести)</div></div>
+
+  <div><div class="card" style="--c:var(--phobia)"><div class="frame"></div>
+    <div class="band"><span class="cat">ФОБИЯ</span><span class="num">№ 0388</span></div>
+    <div class="icon"><svg viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="3"/><path d="M20 20l24 24M44 20L20 44"/><path d="M6 6l8 8M58 6l-8 8M6 58l8-8M58 58l-8-8"/></svg></div>
+    <div class="name" style="font-size:21px;top:191px">Клаустрофобия</div><div class="detail">с детства</div><div class="rule"></div>
+    <div class="flavor">Стены сдвигаются. Каждую ночь — ближе.</div>
+    <div class="foot">УБЕЖИЩЕ № 7</div></div>
+    <div class="label">Фобия</div></div>
+
+  <div><div class="card" style="--c:var(--secret)"><div class="frame"></div>
+    <div class="band"><span class="cat">СЕКРЕТ</span><span class="num">№ 0521</span></div>
+    <div class="icon"><svg viewBox="0 0 64 64"><rect x="14" y="28" width="36" height="26" rx="4"/><path d="M22 28v-8a10 10 0 0 1 20 0v8"/><circle cx="32" cy="40" r="3"/><path d="M32 43v5"/></svg></div>
+    <div class="name">Отсидела срок</div><div class="detail">шесть лет, «за дело»</div><div class="rule"></div>
+    <div class="flavor">Умеет постоять за себя. И за других — если попросят.</div>
+    <div class="stamp">СЕКРЕТНО</div></div>
+    <div class="label">Секрет (женский вариант названия)</div></div>
+</div>
+
+<div class="dossier">
+  <h2>Досье игрока на столе</h2>
+  <p>Перед каждым местом — ряд из 7 карт. Раскрытые лежат лицом вверх и видны всем, закрытые — рубашкой. В VR карту переворачивают рукой, на ПК — кликом.</p>
+  <div class="mini">
+    <div class="m" style="--c:var(--bio)"><div class="b">БИОЛОГИЯ</div><div class="n">Женщина, 38 лет</div><div class="d">раскрыто в 2-м раунде</div></div>
+    <div class="m" style="--c:var(--prof)"><div class="b">ПРОФЕССИЯ</div><div class="n">Хирург</div><div class="d">стаж 12 лет</div></div>
+    <div class="m hidden"><div class="b">ЗДОРОВЬЕ</div><div class="n">? ? ?</div></div>
+    <div class="m" style="--c:var(--hobby)"><div class="b">ХОББИ</div><div class="n">Игра на гитаре</div><div class="d">раскрыто в 3-м раунде</div></div>
+    <div class="m hidden"><div class="b">ФОБИЯ</div><div class="n">? ? ?</div></div>
+    <div class="m hidden"><div class="b">БАГАЖ</div><div class="n">? ? ?</div></div>
+    <div class="m hidden"><div class="b">СЕКРЕТ</div><div class="n">? ? ?</div></div>
+  </div>
+</div>
+</body></html>
