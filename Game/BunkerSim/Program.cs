@@ -25,8 +25,8 @@ Console.WriteLine($"Контент: {db.cards.Count} карт, {db.catastrophes.
 Console.WriteLine($"Партий на пару: {games}, игроков: {playersN}, мест: {db.rules.seats[playersN.ToString()]}\n");
 
 var names = Enumerable.Range(1, playersN).Select(i => $"Игрок {i}").ToList();
-Console.WriteLine($"{"Катастрофа",-28} {"Бункер",-28} │ {"случайно: ср / побед",-22} │ {"лучший: ср / побед",-20} │ разрыв");
-Console.WriteLine(new string('─', 118));
+Console.WriteLine($"{"Катастрофа",-30} {"Бункер",-34} │ {"случайно: ср / побед",-22} │ {"лучший: ср / побед",-20} │ разрыв");
+Console.WriteLine(new string('─', 126));
 
 var tagImpact = new Dictionary<string, (double sum, int n)>();
 foreach (var cat in db.catastrophes.Values.OrderBy(c => c.id))
@@ -69,7 +69,7 @@ foreach (var bunker in db.bunkers.Values.OrderBy(b => b.id))
     }
     int th = db.rules.winThreshold;
     string Fmt(List<int> xs) => $"{xs.Average(),5:F1}% / {100.0 * xs.Count(x => x >= th) / xs.Count,5:F1}%";
-    Console.WriteLine($"{cat.name.Get("ru"),-28} {bunker.name.Get("ru"),-28} │ {Fmt(rnd),-22} │ {Fmt(best),-20} │ {best.Average() - rnd.Average(),5:F1}");
+    Console.WriteLine($"{cat.name.Get("ru"),-30} {bunker.name.Get("ru"),-34} │ {Fmt(rnd),-22} │ {Fmt(best),-20} │ {best.Average() - rnd.Average(),5:F1}");
 }
 
 Console.WriteLine("\nУгрозы, которые остаются даже при лучшем выборе (средний штраф, как часто):");

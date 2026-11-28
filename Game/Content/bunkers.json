@@ -46,5 +46,171 @@
       2,
       3
     ]
+  },
+  {
+    "id": "bunker_dacha",
+    "name": {
+      "ru": "Погреб на даче"
+    },
+    "size": "small",
+    "tags": {
+      "food": 3,
+      "water": 2,
+      "cramped": 2
+    },
+    "featureCount": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "bunker_mall",
+    "name": {
+      "ru": "Парковка под торговым центром"
+    },
+    "size": "large",
+    "tags": {
+      "food": 6,
+      "water": 3,
+      "dark": 1
+    },
+    "featureCount": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "bunker_lab",
+    "name": {
+      "ru": "Лаборатория «Вектор-2»"
+    },
+    "size": "medium",
+    "tags": {
+      "food": 3,
+      "water": 4,
+      "science": 2,
+      "medsupplies": 2
+    },
+    "featureCount": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "bunker_silo",
+    "name": {
+      "ru": "Ракетная шахта"
+    },
+    "size": "medium",
+    "tags": {
+      "food": 4,
+      "water": 5,
+      "defense": 2,
+      "cramped": 1
+    },
+    "featureCount": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "bunker_hospital",
+    "name": {
+      "ru": "Подвал областной больницы"
+    },
+    "size": "medium",
+    "tags": {
+      "food": 2,
+      "water": 4,
+      "medsupplies": 4,
+      "unsanitary": 1
+    },
+    "featureCount": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "bunker_bank",
+    "name": {
+      "ru": "Хранилище банка"
+    },
+    "size": "small",
+    "tags": {
+      "food": 2,
+      "water": 3,
+      "defense": 1,
+      "cramped": 1
+    },
+    "featureCount": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "bunker_grot",
+    "name": {
+      "ru": "Правительственный бункер «Грот»"
+    },
+    "size": "large",
+    "tags": {
+      "food": 6,
+      "water": 6
+    },
+    "featureCount": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "bunker_cave",
+    "name": {
+      "ru": "Карстовая пещера"
+    },
+    "size": "large",
+    "tags": {
+      "food": 2,
+      "water": 7,
+      "dark": 1,
+      "unsanitary": 1
+    },
+    "featureCount": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "bunker_sub",
+    "name": {
+      "ru": "Подлодка в сухом доке"
+    },
+    "size": "small",
+    "tags": {
+      "food": 3,
+      "water": 4,
+      "engineering": 1,
+      "cramped": 2
+    },
+    "featureCount": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "bunker_storage",
+    "name": {
+      "ru": "Колхозное овощехранилище"
+    },
+    "size": "medium",
+    "tags": {
+      "food": 7,
+      "water": 2,
+      "farming": 1,
+      "unsanitary": 1
+    },
+    "featureCount": [
+      0,
+      2
+    ]
   }
 ]

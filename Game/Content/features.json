@@ -82,5 +82,72 @@
       "food": 3
     },
     "weight": 0.7
+  },
+  {
+    "id": "feat_well",
+    "name": {
+      "ru": "Артезианская скважина"
+    },
+    "tags": {
+      "water": 4
+    },
+    "weight": 0.7
+  },
+  {
+    "id": "feat_gym",
+    "name": {
+      "ru": "Спортзал"
+    },
+    "tags": {
+      "labor": 1,
+      "instability": -1
+    }
+  },
+  {
+    "id": "feat_lab",
+    "name": {
+      "ru": "Химическая лаборатория"
+    },
+    "tags": {
+      "science": 2
+    }
+  },
+  {
+    "id": "feat_chapel",
+    "name": {
+      "ru": "Часовня"
+    },
+    "tags": {
+      "psychology": 1
+    }
+  },
+  {
+    "id": "feat_extra_room",
+    "name": {
+      "ru": "Дополнительный жилой отсек"
+    },
+    "tags": {
+      "cramped": -1
+    }
+  },
+  {
+    "id": "feat_kitchen",
+    "name": {
+      "ru": "Кухня с дровяной печью"
+    },
+    "tags": {
+      "food": 1,
+      "psychology": 1
+    }
+  },
+  {
+    "id": "feat_vent",
+    "name": {
+      "ru": "Усиленная вентиляция"
+    },
+    "tags": {
+      "respiratory": -1,
+      "unsanitary": -1
+    }
   }
 ]
