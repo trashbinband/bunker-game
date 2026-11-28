@@ -434,5 +434,405 @@
     "needs": [],
     "threats": [],
     "notFirstRound": true
+  },
+  {
+    "id": "ev_books",
+    "text": {
+      "ru": "Нашли коробку старых книг и справочников."
+    },
+    "tags": {
+      "science": 1,
+      "psychology": 1
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_fuel",
+    "text": {
+      "ru": "В дальнем отсеке нашли бочку солярки."
+    },
+    "tags": {
+      "dark": -1
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_dog",
+    "text": {
+      "ru": "В тамбур забрёл пёс. Его решили оставить."
+    },
+    "tags": {
+      "psychology": 1
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_diary",
+    "text": {
+      "ru": "Нашли дневник прежних обитателей — со схемами всех систем бункера."
+    },
+    "tags": {
+      "engineering": 1
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_hidden_room",
+    "text": {
+      "ru": "За обвалившейся стеной оказалась ещё одна комната."
+    },
+    "tags": {
+      "cramped": -1
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_harvest",
+    "text": {
+      "ru": "Оранжерея дала неожиданно богатый урожай."
+    },
+    "tags": {
+      "food": 2
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_sewer",
+    "text": {
+      "ru": "Сломалась канализация. Запах стоит невыносимый."
+    },
+    "tags": {
+      "unsanitary": 1
+    },
+    "needs": [
+      {
+        "id": "ev_sewer",
+        "tag": "engineering",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Канализацию починили за день."
+        },
+        "fail": {
+          "ru": "Канализацию так и не починили — запах стоял месяцами."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_theft",
+    "text": {
+      "ru": "Пропала часть запасов. Кто-то ворует."
+    },
+    "tags": {
+      "food": -1,
+      "conflict": 1
+    },
+    "needs": [],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_fire",
+    "text": {
+      "ru": "Короткое замыкание — на складе пожар!"
+    },
+    "tags": {
+      "food": -1
+    },
+    "needs": [
+      {
+        "id": "ev_fire",
+        "tag": "labor",
+        "amount": 2,
+        "weight": 8,
+        "ok": {
+          "ru": "Пожар потушили за минуты, склад почти не пострадал."
+        },
+        "fail": {
+          "ru": "Пожар сожрал часть склада, пока его тушили."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_cold_flu",
+    "text": {
+      "ru": "По бункеру ходит простуда."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_cold_flu",
+        "tag": "medicine",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Простуду вылечили, пока она не переросла во что-то худшее."
+        },
+        "fail": {
+          "ru": "Простуда превратилась в воспаление лёгких."
+        },
+        "substitutes": [
+          {
+            "tag": "medsupplies",
+            "factor": 0.5
+          }
+        ]
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_despair",
+    "text": {
+      "ru": "Один из выживших перестал есть и вставать с нар."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_despair",
+        "tag": "psychology",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Человека вытащили из отчаяния."
+        },
+        "fail": {
+          "ru": "Отчаяние оказалось заразным."
+        },
+        "substitutes": [
+          {
+            "tag": "leadership",
+            "factor": 1.0
+          }
+        ]
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_child",
+    "text": {
+      "ru": "У двери плачет ребёнок. Взрослых рядом нет."
+    },
+    "tags": {
+      "care_burden": 1,
+      "psychology": 1
+    },
+    "needs": [],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_surge",
+    "text": {
+      "ru": "Скачок напряжения сжёг проводку."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_surge",
+        "tag": "engineering",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Проводку перекинули за ночь."
+        },
+        "fail": {
+          "ru": "Половина бункера осталась без света."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_spoiled",
+    "text": {
+      "ru": "Банки со склада вздулись. Есть их опасно."
+    },
+    "tags": {
+      "food": -1
+    },
+    "needs": [
+      {
+        "id": "ev_spoiled",
+        "tag": "medicine",
+        "amount": 1,
+        "weight": 5,
+        "ok": {
+          "ru": "Испорченные банки вовремя отбраковали — никто не отравился."
+        },
+        "fail": {
+          "ru": "Кто-то всё-таки съел испорченную тушёнку."
+        },
+        "substitutes": [
+          {
+            "tag": "science",
+            "factor": 1.0
+          }
+        ]
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_trade",
+    "text": {
+      "ru": "Соседнее убежище по радио предлагает обмен."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_trade",
+        "tag": "communication",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Договорились об обмене — получили лекарства и семена."
+        },
+        "fail": {
+          "ru": "Договориться не смогли: связь обрывалась на полуслове."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_gang",
+    "text": {
+      "ru": "По радио предупредили: в районе орудует банда."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_gang",
+        "tag": "defense",
+        "amount": 2,
+        "weight": 8,
+        "ok": {
+          "ru": "Банда сунулась к двери — и ушла ни с чем."
+        },
+        "fail": {
+          "ru": "Банда нашла бункер и забрала часть запасов."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_mutiny",
+    "text": {
+      "ru": "Часть группы требует открыть дверь раньше срока."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_mutiny",
+        "tag": "leadership",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Бунт удалось погасить словами."
+        },
+        "fail": {
+          "ru": "Дверь едва не открыли. Доверие было потеряно."
+        },
+        "substitutes": [
+          {
+            "tag": "psychology",
+            "factor": 1.0
+          }
+        ]
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_leak_roof",
+    "text": {
+      "ru": "Сверху сочится вода — потолок протекает."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_leak_roof",
+        "tag": "engineering",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Течь заделали, пока она не размыла стену."
+        },
+        "fail": {
+          "ru": "Вода сочилась месяцами — в бункере завелась плесень."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_insomnia",
+    "text": {
+      "ru": "Снаружи гул, который не прекращается ни днём, ни ночью."
+    },
+    "tags": {
+      "instability": 1
+    },
+    "needs": [],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_bad_water",
+    "text": {
+      "ru": "Анализ показал: вода в цистерне заражена."
+    },
+    "tags": {
+      "water": -1
+    },
+    "needs": [
+      {
+        "id": "ev_bad_water",
+        "tag": "science",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Придумали, как очистить воду."
+        },
+        "fail": {
+          "ru": "Очистить воду не смогли — пили, что было."
+        },
+        "substitutes": [
+          {
+            "tag": "medicine",
+            "factor": 1.0
+          },
+          {
+            "tag": "engineering",
+            "factor": 0.5
+          }
+        ]
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
   }
 ]
