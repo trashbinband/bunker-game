@@ -1,0 +1,260 @@
+{
+  "biology": {
+    "age": [
+      16,
+      78
+    ],
+    "rules": [
+      {
+        "age": [
+          18,
+          50
+        ],
+        "sex": "male",
+        "unless": "infertile",
+        "tags": {
+          "fertility": 1,
+          "male_fertile": 1
+        }
+      },
+      {
+        "age": [
+          18,
+          42
+        ],
+        "sex": "female",
+        "unless": "infertile",
+        "tags": {
+          "fertility": 1,
+          "female_fertile": 1
+        }
+      },
+      {
+        "age": [
+          18,
+          55
+        ],
+        "tags": {
+          "labor": 1
+        }
+      },
+      {
+        "age": [
+          70,
+          78
+        ],
+        "tags": {
+          "care_burden": 1
+        }
+      }
+    ]
+  },
+  "seats": {
+    "6": 3,
+    "7": 3,
+    "8": 4,
+    "9": 4,
+    "10": 5,
+    "11": 5,
+    "12": 6
+  },
+  "winThreshold": 50,
+  "baseNeeds": [
+    {
+      "id": "food",
+      "tag": "food",
+      "amount": 1,
+      "weight": 20,
+      "ok": {
+        "ru": "Еды хватило до конца — пайки урезали, но никто не голодал."
+      },
+      "fail": {
+        "ru": "Еда кончилась раньше срока. Последние месяцы делили крошки."
+      },
+      "perPerson": true,
+      "substitutes": [
+        {
+          "tag": "farming",
+          "factor": 1.5
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "tag": "water",
+      "amount": 1,
+      "weight": 20,
+      "ok": {
+        "ru": "Воды хватало: фильтры и запасы работали без перебоев."
+      },
+      "fail": {
+        "ru": "Воду пришлось экономить по глотку — начались болезни."
+      },
+      "perPerson": true,
+      "substitutes": [
+        {
+          "tag": "engineering",
+          "factor": 1.0
+        }
+      ]
+    },
+    {
+      "id": "medicine",
+      "tag": "medicine",
+      "amount": 2,
+      "weight": 12,
+      "ok": {
+        "ru": "Раны и болезни лечили как могли — и смогли."
+      },
+      "fail": {
+        "ru": "Без медика простая царапина становилась приговором."
+      },
+      "substitutes": [
+        {
+          "tag": "medsupplies",
+          "factor": 0.5
+        }
+      ]
+    },
+    {
+      "id": "labor",
+      "tag": "labor",
+      "amount": 2,
+      "weight": 8,
+      "ok": {
+        "ru": "Рабочих рук хватало на всё: от уборки до ремонта."
+      },
+      "fail": {
+        "ru": "Тяжёлую работу некому было делать — бункер медленно приходил в упадок."
+      }
+    },
+    {
+      "id": "psychology",
+      "tag": "psychology",
+      "amount": 1,
+      "weight": 6,
+      "ok": {
+        "ru": "Кто-то умел погасить ссору словом — это спасло группу."
+      },
+      "fail": {
+        "ru": "Месяцы в тесноте без поддержки сломали людей."
+      },
+      "substitutes": [
+        {
+          "tag": "leadership",
+          "factor": 1.0
+        }
+      ],
+      "minMonths": 12
+    },
+    {
+      "id": "fertility",
+      "tag": "fertility",
+      "amount": 2,
+      "weight": 10,
+      "ok": {
+        "ru": "У группы есть будущее: в бункере родился ребёнок."
+      },
+      "fail": {
+        "ru": "Когда двери откроются, выйдут только старики. Будущего у группы нет."
+      },
+      "minMonths": 24,
+      "requiresEach": [
+        "male_fertile",
+        "female_fertile"
+      ],
+      "satisfiedBy": "pregnant"
+    }
+  ],
+  "baseThreats": [
+    {
+      "id": "conflict",
+      "tag": "conflict",
+      "weight": 4,
+      "text": {
+        "ru": "Ссоры не утихали — однажды дошло до драки."
+      },
+      "max": 20,
+      "tolerance": 1
+    },
+    {
+      "id": "care_burden",
+      "tag": "care_burden",
+      "weight": 5,
+      "text": {
+        "ru": "Уход за слабыми отнимал силы у всех остальных."
+      },
+      "max": 20,
+      "tolerance": 1
+    },
+    {
+      "id": "addiction",
+      "tag": "addiction",
+      "weight": 5,
+      "text": {
+        "ru": "Ломка превратила одного из выживших в угрозу для всех."
+      },
+      "max": 15
+    },
+    {
+      "id": "instability",
+      "tag": "instability",
+      "weight": 4,
+      "text": {
+        "ru": "Нервы не выдержали — паника накрывала группу снова и снова."
+      },
+      "max": 16
+    },
+    {
+      "id": "contagion",
+      "tag": "contagion",
+      "weight": 10,
+      "text": {
+        "ru": "Болезнь из-за пазухи вырвалась наружу и прошла по всему бункеру."
+      },
+      "max": 30
+    },
+    {
+      "id": "claustrophobia",
+      "tag": "claustrophobia",
+      "weight": 8,
+      "text": {
+        "ru": "В тесноте у клаустрофоба случались приступы — он пытался открыть дверь."
+      },
+      "with": "cramped",
+      "max": 16
+    },
+    {
+      "id": "nyctophobia",
+      "tag": "nyctophobia",
+      "weight": 6,
+      "text": {
+        "ru": "В вечной темноте страх съедал человека изнутри."
+      },
+      "with": "dark",
+      "max": 12
+    },
+    {
+      "id": "mysophobia",
+      "tag": "mysophobia",
+      "weight": 6,
+      "text": {
+        "ru": "Грязь и крысы довели брезгливого до истерики."
+      },
+      "with": "unsanitary",
+      "max": 12
+    }
+  ],
+  "outsideSurvived": {
+    "ru": [
+      "{player} выжил снаружи и через год нашёл другое убежище.",
+      "{player} добрался до деревни выживших — там о бункере говорили как о легенде."
+    ]
+  },
+  "outsideDied": {
+    "ru": [
+      "Следы {player} оборвались у разрушенного моста.",
+      "Радио ещё неделю ловило позывные {player}, потом — тишина."
+    ]
+  }
+}

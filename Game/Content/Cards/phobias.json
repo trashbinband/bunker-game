@@ -1,0 +1,89 @@
+[
+  {
+    "id": "phobia_claustro",
+    "category": "phobia",
+    "name": {
+      "ru": "Клаустрофобия"
+    },
+    "tags": {
+      "claustrophobia": 1
+    }
+  },
+  {
+    "id": "phobia_nycto",
+    "category": "phobia",
+    "name": {
+      "ru": "Боязнь темноты"
+    },
+    "tags": {
+      "nyctophobia": 1
+    }
+  },
+  {
+    "id": "phobia_blood",
+    "category": "phobia",
+    "name": {
+      "ru": "Боязнь крови"
+    },
+    "tags": {
+      "medicine": -1
+    }
+  },
+  {
+    "id": "phobia_agora",
+    "category": "phobia",
+    "name": {
+      "ru": "Агорафобия"
+    },
+    "tags": {
+      "survival": -2
+    }
+  },
+  {
+    "id": "phobia_social",
+    "category": "phobia",
+    "name": {
+      "ru": "Социофобия"
+    },
+    "tags": {
+      "conflict": 1
+    }
+  },
+  {
+    "id": "phobia_dirt",
+    "category": "phobia",
+    "name": {
+      "ru": "Мизофобия (боязнь грязи)"
+    },
+    "tags": {
+      "mysophobia": 1
+    }
+  },
+  {
+    "id": "phobia_spiders",
+    "category": "phobia",
+    "name": {
+      "ru": "Арахнофобия"
+    },
+    "tags": {}
+  },
+  {
+    "id": "phobia_death",
+    "category": "phobia",
+    "name": {
+      "ru": "Танатофобия (страх смерти)"
+    },
+    "tags": {
+      "instability": 1
+    }
+  },
+  {
+    "id": "phobia_none",
+    "category": "phobia",
+    "name": {
+      "ru": "Нет фобий"
+    },
+    "tags": {},
+    "weight": 1.5
+  }
+]

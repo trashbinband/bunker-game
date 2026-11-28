@@ -1,0 +1,134 @@
+[
+  {
+    "id": "bag_firstaid",
+    "category": "baggage",
+    "name": {
+      "ru": "Аптечка"
+    },
+    "tags": {
+      "medsupplies": 2
+    }
+  },
+  {
+    "id": "bag_seeds",
+    "category": "baggage",
+    "name": {
+      "ru": "Мешок семян"
+    },
+    "tags": {
+      "farming": 1
+    }
+  },
+  {
+    "id": "bag_cans",
+    "category": "baggage",
+    "name": {
+      "ru": "Ящик тушёнки"
+    },
+    "tags": {
+      "food": 2
+    }
+  },
+  {
+    "id": "bag_water",
+    "category": "baggage",
+    "name": {
+      "ru": "Канистра воды"
+    },
+    "tags": {
+      "water": 2
+    }
+  },
+  {
+    "id": "bag_tools",
+    "category": "baggage",
+    "name": {
+      "ru": "Ящик инструментов"
+    },
+    "tags": {
+      "engineering": 1,
+      "crafting": 1
+    }
+  },
+  {
+    "id": "bag_rifle",
+    "category": "baggage",
+    "name": {
+      "ru": "Охотничье ружьё"
+    },
+    "tags": {
+      "defense": 2
+    }
+  },
+  {
+    "id": "bag_radio",
+    "category": "baggage",
+    "name": {
+      "ru": "Рация"
+    },
+    "tags": {
+      "communication": 1
+    }
+  },
+  {
+    "id": "bag_books",
+    "category": "baggage",
+    "name": {
+      "ru": "Стопка учебников"
+    },
+    "tags": {
+      "science": 1,
+      "psychology": 1
+    }
+  },
+  {
+    "id": "bag_guitar",
+    "category": "baggage",
+    "name": {
+      "ru": "Гитара"
+    },
+    "tags": {
+      "psychology": 1
+    }
+  },
+  {
+    "id": "bag_vodka",
+    "category": "baggage",
+    "name": {
+      "ru": "Ящик водки"
+    },
+    "tags": {
+      "psychology": 1,
+      "conflict": 1
+    }
+  },
+  {
+    "id": "bag_cat",
+    "category": "baggage",
+    "name": {
+      "ru": "Кот"
+    },
+    "tags": {
+      "psychology": 1
+    }
+  },
+  {
+    "id": "bag_flashlight",
+    "category": "baggage",
+    "name": {
+      "ru": "Фонарь с динамо"
+    },
+    "tags": {
+      "dark": -1
+    }
+  },
+  {
+    "id": "bag_empty",
+    "category": "baggage",
+    "name": {
+      "ru": "Пустой чемодан"
+    },
+    "tags": {},
+    "weight": 0.6
+  }
+]

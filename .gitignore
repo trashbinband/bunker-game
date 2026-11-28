@@ -7,9 +7,9 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
-*.csproj
+/*.csproj
 *.unityproj
-*.sln
+/*.sln
 *.suo
 *.user
 *.pidb
@@ -22,6 +22,11 @@
 *.apk
 *.aab
 crashlytics-build.properties
+
+# .NET (Game/)
+**/bin/
+**/obj/
+*.trx
 
 # Blender
 *.blend1

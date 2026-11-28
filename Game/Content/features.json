@@ -1,0 +1,86 @@
+[
+  {
+    "id": "feat_medbay",
+    "name": {
+      "ru": "Медпункт"
+    },
+    "tags": {
+      "medsupplies": 3
+    }
+  },
+  {
+    "id": "feat_workshop",
+    "name": {
+      "ru": "Мастерская"
+    },
+    "tags": {
+      "engineering": 1,
+      "crafting": 1
+    }
+  },
+  {
+    "id": "feat_greenhouse",
+    "name": {
+      "ru": "Оранжерея с лампами"
+    },
+    "tags": {
+      "farming": 2
+    }
+  },
+  {
+    "id": "feat_armory",
+    "name": {
+      "ru": "Оружейная"
+    },
+    "tags": {
+      "defense": 2
+    }
+  },
+  {
+    "id": "feat_library",
+    "name": {
+      "ru": "Библиотека"
+    },
+    "tags": {
+      "science": 1,
+      "psychology": 1
+    }
+  },
+  {
+    "id": "feat_generator",
+    "name": {
+      "ru": "Дизельный генератор"
+    },
+    "tags": {
+      "dark": -1
+    }
+  },
+  {
+    "id": "feat_radio",
+    "name": {
+      "ru": "Радиорубка"
+    },
+    "tags": {
+      "communication": 2
+    }
+  },
+  {
+    "id": "feat_filter",
+    "name": {
+      "ru": "Фильтр для воды"
+    },
+    "tags": {
+      "water": 3
+    }
+  },
+  {
+    "id": "feat_storage",
+    "name": {
+      "ru": "Склад консервов"
+    },
+    "tags": {
+      "food": 3
+    },
+    "weight": 0.7
+  }
+]

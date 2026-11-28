@@ -1,0 +1,218 @@
+[
+  {
+    "id": "cat_nuclear",
+    "name": {
+      "ru": "Ядерная зима"
+    },
+    "intro": {
+      "ru": "Ядерный обмен длился сорок минут. Небо затянуло пеплом, температура падает. Выходить можно будет не раньше, чем через год."
+    },
+    "durationMonths": [
+      18,
+      48
+    ],
+    "needs": [
+      {
+        "id": "nuc_filters",
+        "tag": "engineering",
+        "amount": 2,
+        "weight": 14,
+        "ok": {
+          "ru": "Фильтры держали радиоактивную пыль снаружи."
+        },
+        "fail": {
+          "ru": "Фильтры забились пеплом — пыль оседала на всём."
+        }
+      },
+      {
+        "id": "nuc_defense",
+        "tag": "defense",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Вооружённые мародёры обходили бункер стороной."
+        },
+        "fail": {
+          "ru": "Мародёры узнали про бункер — каждую ночь ждали штурма."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "nuc_lungs",
+        "tag": "respiratory",
+        "weight": 6,
+        "text": {
+          "ru": "Пепел в воздухе добивал тех, у кого больные лёгкие."
+        },
+        "max": 12
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_vent",
+      "ev_voices",
+      "ev_rad_spike",
+      "ev_generator",
+      "ev_signal",
+      "ev_water_leak"
+    ],
+    "outside": {
+      "baseChance": 10,
+      "tagBonus": {
+        "survival": 12,
+        "defense": 6,
+        "medicine": 5
+      }
+    }
+  },
+  {
+    "id": "cat_pandemic",
+    "name": {
+      "ru": "Пандемия «Серая лихорадка»"
+    },
+    "intro": {
+      "ru": "Вирус передаётся по воздуху, смертность — девять из десяти. Пока нет вакцины, выходить нельзя."
+    },
+    "durationMonths": [
+      12,
+      30
+    ],
+    "needs": [
+      {
+        "id": "pan_vaccine",
+        "tag": "science",
+        "amount": 2,
+        "weight": 15,
+        "ok": {
+          "ru": "В бункере собрали лабораторию и сделали сыворотку."
+        },
+        "fail": {
+          "ru": "Вакцину так никто и не создал — оставалось только ждать."
+        }
+      },
+      {
+        "id": "pan_doctor",
+        "tag": "medicine",
+        "amount": 2,
+        "weight": 10,
+        "ok": {
+          "ru": "Врачи держали карантин внутри бункера железной рукой."
+        },
+        "fail": {
+          "ru": "Некому было распознать первые симптомы."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "pan_contagion",
+        "tag": "contagion",
+        "weight": 15,
+        "text": {
+          "ru": "Вирус оказался внутри. Карантин не помог."
+        },
+        "max": 45
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_medkit",
+      "ev_seeds",
+      "ev_fever",
+      "ev_voices",
+      "ev_signal",
+      "ev_rats",
+      "ev_flood"
+    ],
+    "outside": {
+      "baseChance": 20,
+      "tagBonus": {
+        "medicine": 8,
+        "survival": 10,
+        "science": 4
+      }
+    }
+  },
+  {
+    "id": "cat_flood",
+    "name": {
+      "ru": "Великий потоп"
+    },
+    "intro": {
+      "ru": "Ледники ушли за одно лето. Вода поднялась на сорок метров и не уходит. Нужно дождаться, пока она спадёт — годы."
+    },
+    "durationMonths": [
+      24,
+      60
+    ],
+    "needs": [
+      {
+        "id": "fl_pumps",
+        "tag": "engineering",
+        "amount": 2,
+        "weight": 15,
+        "ok": {
+          "ru": "Насосы откачивали воду, бункер остался сухим."
+        },
+        "fail": {
+          "ru": "Вода сочилась через стены — нижний уровень пришлось бросить."
+        }
+      },
+      {
+        "id": "fl_farming",
+        "tag": "farming",
+        "amount": 2,
+        "weight": 10,
+        "ok": {
+          "ru": "Оранжерея кормила всех годами."
+        },
+        "fail": {
+          "ru": "Запасы еды не рассчитаны на годы — растить было нечего и некому."
+        }
+      },
+      {
+        "id": "fl_radio",
+        "tag": "communication",
+        "amount": 1,
+        "weight": 5,
+        "ok": {
+          "ru": "По радио узнали, когда вода начала спадать."
+        },
+        "fail": {
+          "ru": "Без связи не знали, что творится снаружи, и вышли на месяцы позже."
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "fl_dirt",
+        "tag": "unsanitary",
+        "weight": 5,
+        "text": {
+          "ru": "Сырость и гниль сделали бункер рассадником болезней."
+        },
+        "max": 10
+      }
+    ],
+    "events": [
+      "ev_quiet",
+      "ev_seeds",
+      "ev_flood",
+      "ev_mold",
+      "ev_water_leak",
+      "ev_generator",
+      "ev_signal",
+      "ev_rats"
+    ],
+    "outside": {
+      "baseChance": 15,
+      "tagBonus": {
+        "survival": 10,
+        "crafting": 5,
+        "defense": 3
+      }
+    }
+  }
+]

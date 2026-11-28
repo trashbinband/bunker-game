@@ -1,0 +1,311 @@
+[
+  {
+    "id": "prof_surgeon",
+    "category": "profession",
+    "name": {
+      "ru": "Хирург"
+    },
+    "tags": {
+      "medicine": 4
+    },
+    "weight": 0.7,
+    "detail": {
+      "ru": "стаж {years} лет"
+    },
+    "params": {
+      "years": [
+        1,
+        35
+      ]
+    },
+    "lines": {
+      "ru": [
+        "{player} оперировал при свете керосинки — и ни разу не потерял пациента."
+      ]
+    }
+  },
+  {
+    "id": "prof_nurse",
+    "category": "profession",
+    "name": {
+      "ru": "Медсестра"
+    },
+    "tags": {
+      "medicine": 2,
+      "psychology": 1
+    },
+    "detail": {
+      "ru": "стаж {years} лет"
+    },
+    "params": {
+      "years": [
+        1,
+        35
+      ]
+    }
+  },
+  {
+    "id": "prof_engineer",
+    "category": "profession",
+    "name": {
+      "ru": "Инженер-механик"
+    },
+    "tags": {
+      "engineering": 3,
+      "crafting": 1
+    },
+    "weight": 0.8,
+    "detail": {
+      "ru": "стаж {years} лет"
+    },
+    "params": {
+      "years": [
+        1,
+        35
+      ]
+    },
+    "lines": {
+      "ru": [
+        "{player} разобрал и собрал фильтры вентиляции раз двадцать."
+      ]
+    }
+  },
+  {
+    "id": "prof_electrician",
+    "category": "profession",
+    "name": {
+      "ru": "Электрик"
+    },
+    "tags": {
+      "engineering": 2
+    },
+    "detail": {
+      "ru": "стаж {years} лет"
+    },
+    "params": {
+      "years": [
+        1,
+        35
+      ]
+    }
+  },
+  {
+    "id": "prof_plumber",
+    "category": "profession",
+    "name": {
+      "ru": "Сантехник"
+    },
+    "tags": {
+      "engineering": 2,
+      "labor": 1
+    }
+  },
+  {
+    "id": "prof_farmer",
+    "category": "profession",
+    "name": {
+      "ru": "Фермер"
+    },
+    "tags": {
+      "farming": 3,
+      "labor": 1
+    },
+    "weight": 0.8,
+    "detail": {
+      "ru": "стаж {years} лет"
+    },
+    "params": {
+      "years": [
+        1,
+        35
+      ]
+    },
+    "lines": {
+      "ru": [
+        "{player} вырастил картошку под лампами — первый урожай отмечали всем бункером."
+      ]
+    }
+  },
+  {
+    "id": "prof_agronomist",
+    "category": "profession",
+    "name": {
+      "ru": "Агроном"
+    },
+    "tags": {
+      "farming": 2,
+      "science": 1
+    }
+  },
+  {
+    "id": "prof_soldier",
+    "category": "profession",
+    "name": {
+      "ru": "Военный"
+    },
+    "tags": {
+      "defense": 3,
+      "survival": 1,
+      "labor": 1
+    },
+    "detail": {
+      "ru": "стаж {years} лет"
+    },
+    "params": {
+      "years": [
+        1,
+        35
+      ]
+    }
+  },
+  {
+    "id": "prof_police",
+    "category": "profession",
+    "name": {
+      "ru": "Полицейский"
+    },
+    "tags": {
+      "defense": 2,
+      "leadership": 1
+    }
+  },
+  {
+    "id": "prof_hunter",
+    "category": "profession",
+    "name": {
+      "ru": "Охотник"
+    },
+    "tags": {
+      "survival": 3,
+      "defense": 1,
+      "food": 1
+    }
+  },
+  {
+    "id": "prof_teacher",
+    "category": "profession",
+    "name": {
+      "ru": "Учитель"
+    },
+    "tags": {
+      "psychology": 1,
+      "leadership": 1
+    }
+  },
+  {
+    "id": "prof_psychologist",
+    "category": "profession",
+    "name": {
+      "ru": "Психолог"
+    },
+    "tags": {
+      "psychology": 3
+    }
+  },
+  {
+    "id": "prof_priest",
+    "category": "profession",
+    "name": {
+      "ru": "Священник"
+    },
+    "tags": {
+      "psychology": 2
+    }
+  },
+  {
+    "id": "prof_chemist",
+    "category": "profession",
+    "name": {
+      "ru": "Химик"
+    },
+    "tags": {
+      "science": 3
+    }
+  },
+  {
+    "id": "prof_virologist",
+    "category": "profession",
+    "name": {
+      "ru": "Вирусолог"
+    },
+    "tags": {
+      "science": 3,
+      "medicine": 1
+    },
+    "weight": 0.5
+  },
+  {
+    "id": "prof_geologist",
+    "category": "profession",
+    "name": {
+      "ru": "Геолог"
+    },
+    "tags": {
+      "science": 1,
+      "survival": 1
+    }
+  },
+  {
+    "id": "prof_carpenter",
+    "category": "profession",
+    "name": {
+      "ru": "Плотник"
+    },
+    "tags": {
+      "crafting": 2,
+      "engineering": 1,
+      "labor": 1
+    }
+  },
+  {
+    "id": "prof_radio",
+    "category": "profession",
+    "name": {
+      "ru": "Радист"
+    },
+    "tags": {
+      "communication": 3,
+      "engineering": 1
+    }
+  },
+  {
+    "id": "prof_cook",
+    "category": "profession",
+    "name": {
+      "ru": "Повар"
+    },
+    "tags": {
+      "food": 1,
+      "psychology": 1
+    }
+  },
+  {
+    "id": "prof_lawyer",
+    "category": "profession",
+    "name": {
+      "ru": "Юрист"
+    },
+    "tags": {
+      "leadership": 1
+    }
+  },
+  {
+    "id": "prof_blogger",
+    "category": "profession",
+    "name": {
+      "ru": "Блогер"
+    },
+    "tags": {
+      "communication": 1
+    }
+  },
+  {
+    "id": "prof_unemployed",
+    "category": "profession",
+    "name": {
+      "ru": "Безработный"
+    },
+    "tags": {},
+    "weight": 0.6
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "hobby_garden",
+    "category": "hobby",
+    "name": {
+      "ru": "Огородничество"
+    },
+    "tags": {
+      "farming": 1
+    }
+  },
+  {
+    "id": "hobby_hunting",
+    "category": "hobby",
+    "name": {
+      "ru": "Охота"
+    },
+    "tags": {
+      "survival": 1,
+      "defense": 1
+    }
+  },
+  {
+    "id": "hobby_fishing",
+    "category": "hobby",
+    "name": {
+      "ru": "Рыбалка"
+    },
+    "tags": {
+      "food": 1,
+      "survival": 1
+    }
+  },
+  {
+    "id": "hobby_firstaid",
+    "category": "hobby",
+    "name": {
+      "ru": "Курсы первой помощи"
+    },
+    "tags": {
+      "medicine": 1
+    }
+  },
+  {
+    "id": "hobby_guitar",
+    "category": "hobby",
+    "name": {
+      "ru": "Игра на гитаре"
+    },
+    "tags": {
+      "psychology": 1
+    }
+  },
+  {
+    "id": "hobby_ham",
+    "category": "hobby",
+    "name": {
+      "ru": "Радиолюбитель"
+    },
+    "tags": {
+      "communication": 2
+    }
+  },
+  {
+    "id": "hobby_boxing",
+    "category": "hobby",
+    "name": {
+      "ru": "Бокс"
+    },
+    "tags": {
+      "defense": 1,
+      "labor": 1
+    }
+  },
+  {
+    "id": "hobby_cooking",
+    "category": "hobby",
+    "name": {
+      "ru": "Кулинария"
+    },
+    "tags": {
+      "food": 1
+    }
+  },
+  {
+    "id": "hobby_yoga",
+    "category": "hobby",
+    "name": {
+      "ru": "Йога"
+    },
+    "tags": {
+      "instability": -1
+    }
+  },
+  {
+    "id": "hobby_games",
+    "category": "hobby",
+    "name": {
+      "ru": "Видеоигры"
+    },
+    "tags": {}
+  },
+  {
+    "id": "hobby_hiking",
+    "category": "hobby",
+    "name": {
+      "ru": "Туризм"
+    },
+    "tags": {
+      "survival": 2
+    }
+  },
+  {
+    "id": "hobby_diy",
+    "category": "hobby",
+    "name": {
+      "ru": "Мастерить своими руками"
+    },
+    "tags": {
+      "crafting": 1,
+      "engineering": 1
+    }
+  },
+  {
+    "id": "hobby_chess",
+    "category": "hobby",
+    "name": {
+      "ru": "Шахматы"
+    },
+    "tags": {}
+  }
+]

@@ -1,0 +1,148 @@
+[
+  {
+    "id": "health_ok",
+    "category": "health",
+    "name": {
+      "ru": "Полностью здоров"
+    },
+    "tags": {},
+    "weight": 3.0
+  },
+  {
+    "id": "health_strong",
+    "category": "health",
+    "name": {
+      "ru": "Богатырское здоровье"
+    },
+    "tags": {
+      "labor": 1
+    }
+  },
+  {
+    "id": "health_asthma",
+    "category": "health",
+    "name": {
+      "ru": "Астма"
+    },
+    "tags": {},
+    "levels": [
+      {
+        "id": "light",
+        "name": {
+          "ru": "лёгкая"
+        },
+        "tags": {
+          "respiratory": 1
+        },
+        "weight": 2
+      },
+      {
+        "id": "severe",
+        "name": {
+          "ru": "тяжёлая"
+        },
+        "tags": {
+          "respiratory": 2,
+          "care_burden": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "health_diabetes",
+    "category": "health",
+    "name": {
+      "ru": "Сахарный диабет"
+    },
+    "tags": {},
+    "levels": [
+      {
+        "id": "light",
+        "name": {
+          "ru": "лёгкий"
+        },
+        "tags": {
+          "medsupplies": -1
+        },
+        "weight": 2
+      },
+      {
+        "id": "severe",
+        "name": {
+          "ru": "тяжёлый"
+        },
+        "tags": {
+          "medsupplies": -2,
+          "care_burden": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "health_flu",
+    "category": "health",
+    "name": {
+      "ru": "Грипп"
+    },
+    "tags": {
+      "contagion": 1
+    },
+    "weight": 0.5
+  },
+  {
+    "id": "health_tb",
+    "category": "health",
+    "name": {
+      "ru": "Туберкулёз"
+    },
+    "tags": {
+      "contagion": 2,
+      "respiratory": 1
+    },
+    "weight": 0.3
+  },
+  {
+    "id": "health_leg",
+    "category": "health",
+    "name": {
+      "ru": "Сломана нога"
+    },
+    "tags": {
+      "labor": -1,
+      "care_burden": 1
+    }
+  },
+  {
+    "id": "health_blind",
+    "category": "health",
+    "name": {
+      "ru": "Слепота"
+    },
+    "tags": {
+      "labor": -1,
+      "care_burden": 1
+    },
+    "weight": 0.3
+  },
+  {
+    "id": "health_infertile",
+    "category": "health",
+    "name": {
+      "ru": "Бесплодие"
+    },
+    "tags": {
+      "infertile": 1
+    },
+    "weight": 0.6
+  },
+  {
+    "id": "health_depression",
+    "category": "health",
+    "name": {
+      "ru": "Депрессия"
+    },
+    "tags": {
+      "instability": 1
+    }
+  }
+]

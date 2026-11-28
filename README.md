@@ -17,6 +17,11 @@
 | `Art/Textures/` | Запечённые albedo (`*_Albedo.png`) и рисованные текстуры (плакаты, карта, табло…) |
 | `Art/Concept/` | Концепт-арт и превью-рендеры |
 | `Tools/Blender/` | Скрипты, которые генерируют модели и текстуры |
+| `Game/Content/` | Игровой контент в JSON: карты, катастрофы, бункеры, события, правила |
+| `Game/BunkerCore/` | Ядро на C# без Unity: загрузка/проверка контента, генерация партии, расчёт выживания |
+| `Game/BunkerCore.Tests/` | Тесты ядра (`dotnet test Game/BunkerCore.Tests`) |
+| `Game/BunkerSim/` | Симулятор баланса (`dotnet run --project Game/BunkerSim -c Release`) |
+| `Docs/GameDesign/` | Дизайн-документы: ход партии (`RoundFlow.md`), формат данных (`DataFormat.md`) |
 
 ## Как пересобрать ассеты
 ```bash

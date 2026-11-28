@@ -1,0 +1,219 @@
+[
+  {
+    "id": "medicine",
+    "kind": "skill",
+    "name": {
+      "ru": "Медицина"
+    }
+  },
+  {
+    "id": "engineering",
+    "kind": "skill",
+    "name": {
+      "ru": "Инженерия"
+    }
+  },
+  {
+    "id": "farming",
+    "kind": "skill",
+    "name": {
+      "ru": "Сельское хозяйство"
+    }
+  },
+  {
+    "id": "defense",
+    "kind": "skill",
+    "name": {
+      "ru": "Оборона"
+    }
+  },
+  {
+    "id": "science",
+    "kind": "skill",
+    "name": {
+      "ru": "Наука"
+    }
+  },
+  {
+    "id": "psychology",
+    "kind": "skill",
+    "name": {
+      "ru": "Психология"
+    }
+  },
+  {
+    "id": "crafting",
+    "kind": "skill",
+    "name": {
+      "ru": "Ремесло"
+    }
+  },
+  {
+    "id": "leadership",
+    "kind": "skill",
+    "name": {
+      "ru": "Лидерство"
+    }
+  },
+  {
+    "id": "communication",
+    "kind": "skill",
+    "name": {
+      "ru": "Связь"
+    }
+  },
+  {
+    "id": "survival",
+    "kind": "skill",
+    "name": {
+      "ru": "Выживание на поверхности"
+    }
+  },
+  {
+    "id": "food",
+    "kind": "resource",
+    "name": {
+      "ru": "Еда"
+    }
+  },
+  {
+    "id": "water",
+    "kind": "resource",
+    "name": {
+      "ru": "Вода"
+    }
+  },
+  {
+    "id": "medsupplies",
+    "kind": "resource",
+    "name": {
+      "ru": "Медикаменты"
+    }
+  },
+  {
+    "id": "labor",
+    "kind": "social",
+    "name": {
+      "ru": "Физический труд"
+    }
+  },
+  {
+    "id": "fertility",
+    "kind": "social",
+    "name": {
+      "ru": "Продолжение рода"
+    }
+  },
+  {
+    "id": "conflict",
+    "kind": "risk",
+    "name": {
+      "ru": "Конфликтность"
+    }
+  },
+  {
+    "id": "care_burden",
+    "kind": "risk",
+    "name": {
+      "ru": "Требует ухода"
+    }
+  },
+  {
+    "id": "contagion",
+    "kind": "risk",
+    "name": {
+      "ru": "Заразность"
+    }
+  },
+  {
+    "id": "respiratory",
+    "kind": "risk",
+    "name": {
+      "ru": "Проблемы с дыханием"
+    }
+  },
+  {
+    "id": "addiction",
+    "kind": "risk",
+    "name": {
+      "ru": "Зависимость"
+    }
+  },
+  {
+    "id": "instability",
+    "kind": "risk",
+    "name": {
+      "ru": "Психическая нестабильность"
+    }
+  },
+  {
+    "id": "claustrophobia",
+    "kind": "risk",
+    "name": {
+      "ru": "Клаустрофобия"
+    }
+  },
+  {
+    "id": "nyctophobia",
+    "kind": "risk",
+    "name": {
+      "ru": "Боязнь темноты"
+    }
+  },
+  {
+    "id": "mysophobia",
+    "kind": "risk",
+    "name": {
+      "ru": "Боязнь грязи"
+    }
+  },
+  {
+    "id": "cramped",
+    "kind": "environment",
+    "name": {
+      "ru": "Теснота"
+    }
+  },
+  {
+    "id": "dark",
+    "kind": "environment",
+    "name": {
+      "ru": "Темнота"
+    }
+  },
+  {
+    "id": "unsanitary",
+    "kind": "environment",
+    "name": {
+      "ru": "Антисанитария"
+    }
+  },
+  {
+    "id": "male_fertile",
+    "kind": "social",
+    "name": {
+      "ru": "Фертильный мужчина"
+    }
+  },
+  {
+    "id": "female_fertile",
+    "kind": "social",
+    "name": {
+      "ru": "Фертильная женщина"
+    }
+  },
+  {
+    "id": "infertile",
+    "kind": "social",
+    "name": {
+      "ru": "Бесплодие"
+    }
+  },
+  {
+    "id": "pregnant",
+    "kind": "social",
+    "name": {
+      "ru": "Беременность"
+    }
+  }
+]

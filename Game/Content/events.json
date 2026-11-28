@@ -1,0 +1,220 @@
+[
+  {
+    "id": "ev_quiet",
+    "text": {
+      "ru": "Первая ночь прошла спокойно. Где-то наверху гудит ветер."
+    },
+    "tags": {},
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_medkit",
+    "text": {
+      "ru": "В кладовке нашлась армейская аптечка."
+    },
+    "tags": {
+      "medsupplies": 2
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_seeds",
+    "text": {
+      "ru": "За шкафом нашли пакет с семенами."
+    },
+    "tags": {
+      "farming": 1
+    },
+    "needs": [],
+    "threats": []
+  },
+  {
+    "id": "ev_vent",
+    "text": {
+      "ru": "Повреждена вентиляция — без ремонта воздуха хватит на две недели меньше."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_vent",
+        "tag": "engineering",
+        "amount": 2,
+        "weight": 12,
+        "ok": {
+          "ru": "Вентиляцию починили за три дня."
+        },
+        "fail": {
+          "ru": "Вентиляцию так и не починили — воздух стал тяжёлым."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_voices",
+    "text": {
+      "ru": "Снаружи слышны голоса. Кто-то стучит в дверь."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_voices",
+        "tag": "defense",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Мародёров у двери отогнали."
+        },
+        "fail": {
+          "ru": "Мародёры вскрыли вентиляционный люк и унесли часть запасов."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_flood",
+    "text": {
+      "ru": "Нижний склад затопило — часть еды испорчена."
+    },
+    "tags": {
+      "food": -2
+    },
+    "needs": [],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_mold",
+    "text": {
+      "ru": "В оранжерее и на складе завелась плесень."
+    },
+    "tags": {
+      "farming": -1
+    },
+    "needs": [],
+    "threats": [
+      {
+        "id": "ev_mold",
+        "tag": "respiratory",
+        "weight": 5,
+        "text": {
+          "ru": "Плесень в воздухе душила тех, у кого слабые лёгкие."
+        },
+        "max": 15
+      }
+    ],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_generator",
+    "text": {
+      "ru": "Генератор заглох. Свет теперь только от ламп и фонарей."
+    },
+    "tags": {
+      "dark": 1
+    },
+    "needs": [
+      {
+        "id": "ev_generator",
+        "tag": "engineering",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Генератор удалось оживить."
+        },
+        "fail": {
+          "ru": "Генератор так и не завёлся."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_signal",
+    "text": {
+      "ru": "Радио поймало слабый сигнал другого убежища."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_signal",
+        "tag": "communication",
+        "amount": 1,
+        "weight": 6,
+        "ok": {
+          "ru": "Связь с соседним убежищем наладили — обменивались новостями и советами."
+        },
+        "fail": {
+          "ru": "Сигнал потерялся, ответить так и не смогли."
+        }
+      }
+    ],
+    "threats": []
+  },
+  {
+    "id": "ev_rats",
+    "text": {
+      "ru": "В бункер пробрались крысы."
+    },
+    "tags": {
+      "unsanitary": 1,
+      "food": -1
+    },
+    "needs": [],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_fever",
+    "text": {
+      "ru": "У одного из выживших жар. Возможно, это начало."
+    },
+    "tags": {
+      "contagion": 1
+    },
+    "needs": [],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_rad_spike",
+    "text": {
+      "ru": "Счётчик Гейгера трещит — радиация просачивается внутрь."
+    },
+    "tags": {},
+    "needs": [
+      {
+        "id": "ev_rad",
+        "tag": "medicine",
+        "amount": 1,
+        "weight": 8,
+        "ok": {
+          "ru": "Йод и врачебный присмотр спасли от лучевой болезни."
+        },
+        "fail": {
+          "ru": "Лучевая болезнь медленно забирала силы."
+        }
+      }
+    ],
+    "threats": [],
+    "notFirstRound": true
+  },
+  {
+    "id": "ev_water_leak",
+    "text": {
+      "ru": "Треснула цистерна, вода уходит."
+    },
+    "tags": {
+      "water": -2
+    },
+    "needs": [],
+    "threats": [],
+    "notFirstRound": true
+  }
+]

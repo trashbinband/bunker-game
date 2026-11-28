@@ -1,0 +1,50 @@
+[
+  {
+    "id": "bunker_school",
+    "name": {
+      "ru": "Подвал школы № 14"
+    },
+    "size": "small",
+    "tags": {
+      "food": 3,
+      "water": 4,
+      "cramped": 1
+    },
+    "featureCount": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "bunker_metro",
+    "name": {
+      "ru": "Заброшенная станция метро"
+    },
+    "size": "large",
+    "tags": {
+      "food": 3,
+      "water": 6,
+      "dark": 1,
+      "unsanitary": 1
+    },
+    "featureCount": [
+      1,
+      3
+    ]
+  },
+  {
+    "id": "bunker_7",
+    "name": {
+      "ru": "Убежище № 7"
+    },
+    "size": "medium",
+    "tags": {
+      "food": 5,
+      "water": 5
+    },
+    "featureCount": [
+      2,
+      3
+    ]
+  }
+]

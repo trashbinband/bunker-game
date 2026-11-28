@@ -1,0 +1,80 @@
+[
+  {
+    "id": "act_immunity",
+    "name": {
+      "ru": "Иммунитет"
+    },
+    "text": {
+      "ru": "Тебя нельзя выбрать в этом голосовании."
+    },
+    "effect": "immunity",
+    "phase": "vote"
+  },
+  {
+    "id": "act_double",
+    "name": {
+      "ru": "Двойной голос"
+    },
+    "text": {
+      "ru": "Твой жетон в этом голосовании считается за два."
+    },
+    "effect": "double_vote",
+    "phase": "vote"
+  },
+  {
+    "id": "act_swap_health",
+    "name": {
+      "ru": "Обмен здоровьем"
+    },
+    "text": {
+      "ru": "Поменяйся картой «Здоровье» с любым игроком."
+    },
+    "effect": "swap_health",
+    "phase": "discussion"
+  },
+  {
+    "id": "act_peek",
+    "name": {
+      "ru": "Досье"
+    },
+    "text": {
+      "ru": "Тайно посмотри одну закрытую карту другого игрока."
+    },
+    "effect": "peek",
+    "phase": "discussion"
+  },
+  {
+    "id": "act_expose",
+    "name": {
+      "ru": "Разоблачение"
+    },
+    "text": {
+      "ru": "Заставь игрока раскрыть указанную тобой карту."
+    },
+    "effect": "force_reveal",
+    "phase": "discussion"
+  },
+  {
+    "id": "act_new_bag",
+    "name": {
+      "ru": "Подмена багажа"
+    },
+    "text": {
+      "ru": "Поменяй свой Багаж на случайный новый."
+    },
+    "effect": "reroll_baggage",
+    "phase": "discussion"
+  },
+  {
+    "id": "act_negotiator",
+    "name": {
+      "ru": "Переговорщик"
+    },
+    "text": {
+      "ru": "Отменяет итог голосования; переголосование без оправданий. Один раз за игру на всех."
+    },
+    "effect": "cancel_vote",
+    "phase": "vote",
+    "weight": 0.5
+  }
+]
