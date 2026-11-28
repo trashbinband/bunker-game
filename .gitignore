@@ -1,12 +1,17 @@
-# Unity
-/[Ll]ibrary/
-/[Tt]emp/
-/[Oo]bj/
-/[Bb]uild/
-/[Bb]uilds/
-/[Ll]ogs/
-/[Uu]ser[Ss]ettings/
-/[Mm]emoryCaptures/
+# Unity (проект лежит в Unity/BunkerGame — шаблоны без «/» в начале, чтобы работали в подпапке)
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+.utmp/
+*.csproj.user
+Unity/**/*.csproj
+Unity/**/*.sln
 /*.csproj
 *.unityproj
 /*.sln
@@ -23,7 +28,8 @@
 *.aab
 crashlytics-build.properties
 
-# .NET (Game/)
+# .NET (Game/) — сборка выносится в Game/.build (см. Game/Directory.Build.props)
+Game/.build/
 **/bin/
 **/obj/
 *.trx

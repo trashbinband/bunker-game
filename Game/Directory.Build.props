@@ -1,0 +1,8 @@
+<Project>
+  <!-- Выносим bin/obj из папок с исходниками: BunkerCore подключается в Unity как пакет,
+       и Unity не должен видеть сгенерированные .cs из obj/. -->
+  <PropertyGroup>
+    <BaseOutputPath>$(MSBuildThisFileDirectory).build/$(MSBuildProjectName)/bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory).build/$(MSBuildProjectName)/obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>
