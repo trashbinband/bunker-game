@@ -1,0 +1,7 @@
+{
+  "name": "com.bunker.art",
+  "version": "0.1.0",
+  "displayName": "Bunker Art",
+  "description": "Модели (FBX), текстуры и концепты игры. Папка Art/ подключается в Unity как локальный пакет, чтобы не дублировать файлы в Assets.",
+  "unity": "2022.3"
+}

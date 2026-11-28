@@ -44,3 +44,7 @@ Thumbs.db
 .vs/
 .idea/
 .vscode/
+
+# Unity: копия Game/Content, её делает ContentSync перед Play и сборкой — в git не храним
+Unity/BunkerGame/Assets/StreamingAssets/Content/
+Unity/BunkerGame/Assets/StreamingAssets/Content.meta
