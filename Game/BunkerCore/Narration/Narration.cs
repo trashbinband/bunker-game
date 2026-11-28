@@ -38,6 +38,8 @@ namespace Bunker.Narration
     {
         public StoryPhase? phase;     // когда в истории это случилось; по умолчанию — по типу факта
         public LocLines met;          // потребность закрыта
+        /// <summary>Варианты «закрыта» в зависимости от того, чем помог главный участник: {"engineering": …, "water": …}.</summary>
+        public Dictionary<string, LocLines> metBy;
         public LocLines partial;      // закрыта наполовину
         public LocLines failed;       // не закрыта
         public LocLines threat;       // угроза сработала

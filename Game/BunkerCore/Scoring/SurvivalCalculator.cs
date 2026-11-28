@@ -21,6 +21,8 @@ namespace Bunker.Scoring
         public float impact;
         /// <summary>Индексы игроков, давших этот тег, по убыванию вклада (для «хирург Игрок 2 спас…»).</summary>
         public List<int> contributors = new List<int>();
+        /// <summary>Через какой тег главный участник закрыл потребность (engineering, water…). Для выбора фразы.</summary>
+        public string mainTag;
     }
 
     public class ExileFate
@@ -105,6 +107,11 @@ namespace Bunker.Scoring
                 foreach (var s in n.substitutes ?? new List<Substitute>()) parts.Add((s.tag, s.factor));
                 if (n.satisfiedBy != null) parts.Add((n.satisfiedBy, 100f));
                 fact.contributors = Contributors(parts.ToArray());
+                if (fact.contributors.Count > 0)
+                {
+                    var top = personTags[fact.contributors[0]];
+                    fact.mainTag = parts.OrderByDescending(pt => Math.Max(0, top.Of(pt.Item1)) * pt.Item2).First().Item1;
+                }
                 res.facts.Add(fact);
             }
             res.needsScore = wSum > 0 ? (float)(100.0 * wGot / wSum) : 100f;

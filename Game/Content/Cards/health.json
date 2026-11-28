@@ -6,7 +6,10 @@
       "ru": "Полностью здоров"
     },
     "tags": {},
-    "weight": 3.0
+    "weight": 3.0,
+    "nameFemale": {
+      "ru": "Полностью здорова"
+    }
   },
   {
     "id": "health_strong",

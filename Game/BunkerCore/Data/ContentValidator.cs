@@ -62,6 +62,7 @@ namespace Bunker.Data
             {
                 var w = $"card:{card.id}";
                 CheckText(w, card.name, "name");
+                if (card.nameFemale != null) CheckText(w, card.nameFemale, "nameFemale");
                 CheckTags(w, card.tags);
                 if (card.weight <= 0) Err(w, "weight должен быть > 0");
                 if (card.sex != null && card.sex != "male" && card.sex != "female") Err(w, "sex должен быть male/female");
@@ -153,6 +154,11 @@ namespace Bunker.Data
             {
                 if (!knownFacts.Contains(kv.Key)) Err("narration/facts", $"нет потребности или угрозы с id '{kv.Key}'");
                 CheckLines($"narration/facts:{kv.Key}", kv.Value.met); CheckLines($"narration/facts:{kv.Key}", kv.Value.partial);
+                foreach (var by in kv.Value.metBy ?? new Dictionary<string, LocLines>())
+                {
+                    CheckTag($"narration/facts:{kv.Key}/metBy", by.Key);
+                    CheckLines($"narration/facts:{kv.Key}/metBy:{by.Key}", by.Value);
+                }
                 CheckLines($"narration/facts:{kv.Key}", kv.Value.failed); CheckLines($"narration/facts:{kv.Key}", kv.Value.threat);
             }
             foreach (var kv in nar.connectors) CheckLines($"narration/connectors:{kv.Key}", kv.Value);

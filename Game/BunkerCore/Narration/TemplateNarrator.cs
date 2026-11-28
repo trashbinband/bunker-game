@@ -26,6 +26,8 @@ namespace Bunker.Narration
         public int[] maxFactsPerPhase = { 3, 3, 2 };
         /// <summary>Сколько человек называть в заслугах/виновниках одного факта.</summary>
         public int maxWho = 1;
+        /// <summary>Сколько раз один человек может быть назван в абзаце, если больше некому отдать заслугу.</summary>
+        public int maxMentionsPerParagraph = 1;
         /// <summary>Шанс поставить связку («А потом…») перед следующей фразой абзаца.</summary>
         public double connectorChance = 0.6;
         /// <summary>Шанс добавить фразу с карты персонажа («{player} оперировал{a} при свете керосинки»).</summary>
@@ -68,11 +70,18 @@ namespace Bunker.Narration
                 if (inPhase.Count == 0) continue;
                 var sb = new StringBuilder();
                 bool? prevGood = null;
+                var mentioned = new Dictionary<int, int>();   // сколько раз человек назван в этом абзаце
+                bool cardLineUsed = false;
                 foreach (var f in inPhase)
                 {
                     bool good = f.kind == FactKind.NeedMet;
-                    var who = f.contributors.Where(byIndex.ContainsKey).Select(i => byIndex[i]).Take(maxWho).ToList();
-                    var template = FactTemplate(f, n, rng, lang);
+                    // заслугу отдаём тому, кого ещё не называли в абзаце; если все названы — фраза без имени
+                    var cands = f.contributors.Where(byIndex.ContainsKey).Select(i => byIndex[i]).ToList();
+                    var fresh = cands.Where(c => !mentioned.ContainsKey(c.playerIndex)).ToList();
+                    var who = (fresh.Count > 0 ? fresh : cands.Where(c => mentioned[c.playerIndex] < maxMentionsPerParagraph))
+                              .Take(maxWho).ToList();
+                    foreach (var w in who) mentioned[w.playerIndex] = mentioned.TryGetValue(w.playerIndex, out var k) ? k + 1 : 1;
+                    var template = FactTemplate(f, n, rng, lang, who.Count > 0);
                     string connector = null;
                     if (prevGood != null && rng.NextDouble() < connectorChance)
                     {
@@ -88,9 +97,10 @@ namespace Bunker.Narration
                     sb.Append(sentence);
 
                     // фраза с карты персонажа, который закрыл потребность
-                    if (good && who.Count > 0 && rng.NextDouble() < cardLineChance)
+                    if (good && who.Count > 0 && !cardLineUsed && rng.NextDouble() < cardLineChance)
                     {
                         var line = CardLine(who[0], f.tag, rng, lang);
+                        if (line != null) cardLineUsed = true;
                         if (line != null)
                             sb.Append(' ').Append(Fill(line, lang, n, new Dictionary<string, string> { ["player"] = Person(who[0], lang, n) }, new List<Character> { who[0] }));
                     }
@@ -147,19 +157,27 @@ namespace Bunker.Narration
             return pick;
         }
 
-        string FactTemplate(EpilogueFact f, NarrationDef n, Rng rng, string lang)
+        string FactTemplate(EpilogueFact f, NarrationDef n, Rng rng, string lang, bool hasWho)
         {
             if (n.facts.TryGetValue(f.sourceId, out var t))
             {
-                LocLines lines;
+                var candidates = new List<LocLines>();
                 switch (f.kind)
                 {
-                    case FactKind.NeedMet: lines = t.met; break;
-                    case FactKind.NeedPartial: lines = t.partial ?? t.failed; break;
-                    case FactKind.NeedFailed: lines = t.failed; break;
-                    default: lines = t.threat; break;
+                    case FactKind.NeedMet:
+                        if (hasWho && f.mainTag != null && t.metBy != null && t.metBy.TryGetValue(f.mainTag, out var by)) candidates.Add(by);
+                        candidates.Add(t.met); break;
+                    case FactKind.NeedPartial: candidates.Add(t.partial ?? t.failed); break;
+                    case FactKind.NeedFailed: candidates.Add(t.failed); break;
+                    default: candidates.Add(t.threat); break;
                 }
-                if (lines != null && lines.TryGetValue(lang, out var l) && l.Count > 0) return PickFresh(rng, l);
+                foreach (var lines in candidates)
+                {
+                    if (lines == null || !lines.TryGetValue(lang, out var l)) continue;
+                    // без участника — только фразы без {who}, чтобы не было «кто-то из группы»
+                    var usable = hasWho ? l : l.Where(x => !x.Contains("{who}")).ToList();
+                    if (usable.Count > 0) return PickFresh(rng, usable);
+                }
             }
             return f.text?.Get(lang) ?? "";   // запасной вариант — текст из таблицы весов
         }
@@ -186,7 +204,8 @@ namespace Bunker.Narration
 
         static string Person(Character ch, string lang, NarrationDef n)
         {
-            var prof = ch.cards.TryGetValue(CardCategory.Profession, out var p) ? LowerFirst(p.def.name.Get(lang), "x") : "";
+            var prof = ch.cards.TryGetValue(CardCategory.Profession, out var p)
+                ? LowerFirst(p.def.NameFor(lang, ch.sex == Sex.Female), "x") : "";
             var fmt = n.personFormat?.Get(lang) ?? "{name} ({profession})";
             return fmt.Replace("{name}", ch.playerName).Replace("{profession}", prof);
         }

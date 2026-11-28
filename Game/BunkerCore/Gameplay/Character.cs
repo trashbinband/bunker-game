@@ -16,10 +16,10 @@ namespace Bunker.Gameplay
 
         public TagSet Tags => level?.tags ?? def.tags;
 
-        /// <summary>«Хирург, стаж 12 лет» / «Астма (тяжёлая)».</summary>
-        public string Title(string lang)
+        /// <summary>«Хирург, стаж 12 лет» / «Астма (тяжёлая)». Название — в роде владельца карты.</summary>
+        public string Title(string lang, Sex owner = Sex.Male)
         {
-            var s = def.name.Get(lang);
+            var s = def.NameFor(lang, owner == Sex.Female);
             if (level?.name != null) s += $" ({level.name.Get(lang)})";
             if (def.detail != null)
             {
@@ -76,6 +76,6 @@ namespace Bunker.Gameplay
         }
 
         public override string ToString() =>
-            $"{playerName}: {BiologyTitle("ru")}; " + string.Join("; ", cards.Values.Select(c => c.Title("ru")));
+            $"{playerName}: {BiologyTitle("ru")}; " + string.Join("; ", cards.Values.Select(c => c.Title("ru", sex)));
     }
 }

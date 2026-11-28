@@ -52,7 +52,10 @@ namespace Bunker.Data
     {
         public string id;
         public CardCategory category;
+        /// <summary>Название (мужской род / нейтральное).</summary>
         public LocText name;
+        /// <summary>Название для женщины, если отличается: «Медсестра», «Учительница», «Отсидела срок».</summary>
+        public LocText nameFemale;
         /// <summary>Уточнение с параметрами: «стаж {years} лет».</summary>
         public LocText detail;
         /// <summary>Диапазоны параметров для detail: {"years": [1, 35]}.</summary>
@@ -63,8 +66,13 @@ namespace Bunker.Data
         public string sex;
         /// <summary>Частота выпадения карты (1 — обычная, 0.3 — редкая).</summary>
         public float weight = 1f;
-        /// <summary>Фразы для эпилога: «{player} зашивал раны при свете керосинки».</summary>
+        /// <summary>Фразы для эпилога: «{player} зашивал{a} раны при свете керосинки».</summary>
         public LocLines lines;
+
+        public string NameFor(string lang, bool female) =>
+            female && nameFemale != null && nameFemale.ContainsKey(lang) ? nameFemale.Get(lang)
+          : female && nameFemale != null && lang == "ru" ? nameFemale.Get("ru")
+          : name.Get(lang);
     }
 
     /// <summary>Потребность группы: сколько нужно тега, чтобы выжить.</summary>

@@ -216,4 +216,52 @@ public class CoreTests
         var all = string.Join(" ", story.paragraphs.Select(p => p.text));
         if (all.Contains("P1 (хирург) лечил")) Assert.Contains("P1 (хирург) лечила", all);
     }
+
+    [Fact]
+    public void CardNames_FollowOwnerSex()
+    {
+        var db = Db();
+        var man = Person(db, 0, Sex.Male, 30, "prof_nurse", "secret_convict");
+        var woman = Person(db, 1, Sex.Female, 30, "prof_nurse", "secret_convict");
+        Assert.StartsWith("Медбрат", man.Card(CardCategory.Profession).Title("ru", man.sex));
+        Assert.StartsWith("Медсестра", woman.Card(CardCategory.Profession).Title("ru", woman.sex));
+        Assert.Equal("Отсидела срок", woman.Card(CardCategory.Secret).Title("ru", woman.sex));
+        Assert.Contains("Медбрат", man.ToString());
+    }
+
+    [Fact]
+    public void Story_NeverSaysSomeoneFromGroup_AndUsesFemaleProfession()
+    {
+        var db = Db();
+        for (ulong s = 0; s < 300; s++)
+        {
+            var (m, surv, r) = Played(db, s);
+            var story = new TemplateNarrator().Tell(db, m, surv, r, "ru");
+            var all = string.Join(" ", story.paragraphs.Select(p => p.text).Append(story.verdict).Concat(story.exiles));
+            Assert.DoesNotContain("кто-то из группы", all);
+            foreach (var p in m.players.Where(p => p.sex == Sex.Female && p.Card(CardCategory.Profession).def.id == "prof_nurse"))
+                Assert.DoesNotContain($"{p.playerName} (медбрат)", all);
+        }
+    }
+
+    [Fact]
+    public void WaterFromCanister_DoesNotTalkAboutFilters()
+    {
+        var db = Db();
+        var m = MatchSetup.Create(db, 1, Names, "cat_pandemic", "bunker_7"); // в пандемии фильтры не упоминаются сами по себе
+        m.durationMonths = 24; m.features.Clear();
+        m.bunker = new BunkerDef { id = "test", name = new LocText { ["ru"] = "Тест" }, tags = new TagSet { ["food"] = 5 } };
+        var keeper = Person(db, 0, Sex.Female, 30, "prof_lawyer", "bag_water");
+        var r = SurvivalCalculator.Calculate(db, m, new[] { keeper }, new Character[0], 0);
+        var water = r.facts.Single(f => f.sourceId == "water");
+        Assert.Equal("water", water.mainTag);
+        for (ulong seed = 0; seed < 30; seed++)
+        {
+            m.seed = seed;
+            var story = new TemplateNarrator { cardLineChance = 0 }.Tell(db, m, new[] { keeper }, r, "ru");
+            var text = string.Join(" ", story.paragraphs.Skip(1).Select(p => p.text)).ToLowerInvariant();
+            Assert.DoesNotContain("фильтр", text);
+            Assert.DoesNotContain("насос", text);
+        }
+    }
 }
