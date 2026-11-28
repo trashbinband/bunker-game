@@ -448,5 +448,590 @@
         "{player} ухаживала за больными днём и ночью."
       ]
     }
+  },
+  {
+    "id": "prof_builder",
+    "category": "profession",
+    "name": {
+      "ru": "Строитель"
+    },
+    "tags": {
+      "labor": 2,
+      "crafting": 1,
+      "engineering": 1
+    },
+    "detail": {
+      "ru": "стаж {years} лет"
+    },
+    "params": {
+      "years": [
+        1,
+        30
+      ]
+    },
+    "lines": {
+      "ru": [
+        "{player} заложил{a} пролом в стене за одну смену.",
+        "{player} построил{a} из обломков второй ярус нар."
+      ]
+    }
+  },
+  {
+    "id": "prof_miner",
+    "category": "profession",
+    "name": {
+      "ru": "Шахтёр"
+    },
+    "tags": {
+      "labor": 2,
+      "engineering": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} чувствовал{a} обвал за минуту до того, как он случался.",
+        "{player} прорубил{a} запасной выход из бункера."
+      ]
+    }
+  },
+  {
+    "id": "prof_loader",
+    "category": "profession",
+    "name": {
+      "ru": "Грузчик"
+    },
+    "tags": {
+      "labor": 3
+    },
+    "weight": 0.8,
+    "lines": {
+      "ru": [
+        "{player} в одиночку перетаскал{a} весь склад на верхний ярус, когда пошла вода.",
+        "{player} поднимал{a} то, что не могли сдвинуть трое."
+      ]
+    }
+  },
+  {
+    "id": "prof_janitor",
+    "category": "profession",
+    "name": {
+      "ru": "Дворник"
+    },
+    "tags": {
+      "labor": 1,
+      "unsanitary": -1
+    },
+    "weight": 0.8,
+    "lines": {
+      "ru": [
+        "{player} каждое утро начинал{a} с метлы — в бункере было чисто, как в операционной.",
+        "{player} вывел{a} крыс за неделю."
+      ]
+    }
+  },
+  {
+    "id": "prof_director",
+    "category": "profession",
+    "name": {
+      "ru": "Директор завода"
+    },
+    "tags": {
+      "leadership": 2,
+      "engineering": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} составил{a} план работ на год вперёд — и его выполнили.",
+        "{player} распределил{a} обязанности так, что никто не сидел без дела."
+      ]
+    }
+  },
+  {
+    "id": "prof_deputy",
+    "category": "profession",
+    "name": {
+      "ru": "Депутат"
+    },
+    "tags": {
+      "leadership": 2,
+      "communication": 1,
+      "conflict": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} произносил{a} речи по любому поводу — иногда это даже помогало.",
+        "{player} устроил{a} в бункере выборы старосты — и выиграл{a}."
+      ]
+    }
+  },
+  {
+    "id": "prof_officer",
+    "category": "profession",
+    "name": {
+      "ru": "Офицер запаса"
+    },
+    "tags": {
+      "defense": 2,
+      "leadership": 2
+    },
+    "lines": {
+      "ru": [
+        "{player} установил{a} в бункере караульную службу — ни одна ночь не прошла без дежурного.",
+        "{player} научил{a} всех держать строй и не паниковать."
+      ]
+    }
+  },
+  {
+    "id": "prof_banker",
+    "category": "profession",
+    "name": {
+      "ru": "Банкир"
+    },
+    "tags": {
+      "leadership": 1,
+      "conflict": 1
+    },
+    "weight": 0.7,
+    "lines": {
+      "ru": [
+        "{player} считал{a} каждую банку тушёнки, как деньги в сейфе.",
+        "{player} придумал{a} в бункере «валюту» из сигарет — и обмен заработал."
+      ]
+    }
+  },
+  {
+    "id": "prof_actor",
+    "category": "profession",
+    "name": {
+      "ru": "Актёр"
+    },
+    "nameFemale": {
+      "ru": "Актриса"
+    },
+    "tags": {
+      "psychology": 1,
+      "communication": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} ставил{a} спектакли по вечерам — на них приходили все.",
+        "{player} изображал{a} голоса из радио так, что все смеялись до слёз."
+      ]
+    }
+  },
+  {
+    "id": "prof_astrologer",
+    "category": "profession",
+    "name": {
+      "ru": "Астролог"
+    },
+    "tags": {},
+    "weight": 0.6,
+    "lines": {
+      "ru": [
+        "{player} каждое утро составлял{a} гороскоп бункера. Никто не верил, но все слушали.",
+        "{player} предсказал{a} по звёздам дату выхода — и ошибся всего на год."
+      ]
+    }
+  },
+  {
+    "id": "prof_toastmaster",
+    "category": "profession",
+    "name": {
+      "ru": "Тамада"
+    },
+    "tags": {
+      "psychology": 2
+    },
+    "weight": 0.8,
+    "lines": {
+      "ru": [
+        "{player} превращал{a} каждый скудный ужин в праздник.",
+        "{player} придумал{a} в бункере конкурсы — и смеялись даже в самые тёмные дни."
+      ]
+    }
+  },
+  {
+    "id": "prof_designer",
+    "category": "profession",
+    "name": {
+      "ru": "Дизайнер интерьеров"
+    },
+    "tags": {
+      "crafting": 1
+    },
+    "weight": 0.8,
+    "lines": {
+      "ru": [
+        "{player} переставил{a} нары так, что в бункере стало просторнее.",
+        "{player} раскрасил{a} серые стены — жить стало легче."
+      ]
+    }
+  },
+  {
+    "id": "prof_jeweler",
+    "category": "profession",
+    "name": {
+      "ru": "Ювелир"
+    },
+    "tags": {
+      "crafting": 2
+    },
+    "weight": 0.8,
+    "lines": {
+      "ru": [
+        "{player} чинил{a} самые мелкие детали — от часов до дозиметра.",
+        "{player} спаял{a} оборванный контакт в рации пинцетом и лупой."
+      ]
+    }
+  },
+  {
+    "id": "prof_yoga",
+    "category": "profession",
+    "name": {
+      "ru": "Тренер по йоге"
+    },
+    "tags": {
+      "psychology": 1,
+      "instability": -1
+    },
+    "weight": 0.8,
+    "lines": {
+      "ru": [
+        "{player} каждое утро проводил{a} дыхательную гимнастику — паника отступала.",
+        "{player} научил{a} всех засыпать в тесноте."
+      ]
+    }
+  },
+  {
+    "id": "prof_seller",
+    "category": "profession",
+    "name": {
+      "ru": "Продавец"
+    },
+    "nameFemale": {
+      "ru": "Продавщица"
+    },
+    "tags": {
+      "food": 1,
+      "communication": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} знал{a}, что лежит на каждой полке склада, без всякого учёта.",
+        "{player} делил{a} пайки честно, до грамма."
+      ]
+    }
+  },
+  {
+    "id": "prof_specops",
+    "category": "profession",
+    "name": {
+      "ru": "Бывший спецназовец"
+    },
+    "tags": {
+      "defense": 4,
+      "survival": 2,
+      "conflict": 1,
+      "instability": 1
+    },
+    "weight": 0.5,
+    "lines": {
+      "ru": [
+        "{player} держал{a} оборону так, что к двери боялись подходить.",
+        "{player} не спал{a} ночами — война не отпускала."
+      ]
+    }
+  },
+  {
+    "id": "prof_anesthesiologist",
+    "category": "profession",
+    "name": {
+      "ru": "Анестезиолог"
+    },
+    "tags": {
+      "medicine": 3,
+      "addiction": 1
+    },
+    "weight": 0.6,
+    "detail": {
+      "ru": "стаж {years} лет"
+    },
+    "params": {
+      "years": [
+        1,
+        30
+      ]
+    },
+    "lines": {
+      "ru": [
+        "{player} сделал{a} операцию под самодельным наркозом — пациент ничего не почувствовал.",
+        "{player} хранил{a} ключ от аптечки и никому его не давал."
+      ]
+    }
+  },
+  {
+    "id": "prof_programmer",
+    "category": "profession",
+    "name": {
+      "ru": "Программист"
+    },
+    "tags": {
+      "engineering": 1,
+      "science": 1,
+      "communication": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} перепрошил{a} старый роутер в рацию дальнего действия.",
+        "{player} написал{a} программу учёта запасов на древнем ноутбуке."
+      ]
+    }
+  },
+  {
+    "id": "prof_beekeeper",
+    "category": "profession",
+    "name": {
+      "ru": "Пчеловод"
+    },
+    "tags": {
+      "farming": 2
+    },
+    "weight": 0.7,
+    "lines": {
+      "ru": [
+        "{player} опылял{a} оранжерею вручную — урожай был каждый сезон.",
+        "{player} пересадил{a} цветы из оранжереи так, чтобы урожай был круглый год."
+      ]
+    }
+  },
+  {
+    "id": "prof_diver",
+    "category": "profession",
+    "name": {
+      "ru": "Водолаз"
+    },
+    "tags": {
+      "survival": 2,
+      "engineering": 1,
+      "labor": 1
+    },
+    "weight": 0.7,
+    "lines": {
+      "ru": [
+        "{player} нырнул{a} в затопленный нижний ярус и вытащил{a} ящик консервов.",
+        "{player} заделал{a} пробоину под водой."
+      ]
+    }
+  },
+  {
+    "id": "prof_firefighter",
+    "category": "profession",
+    "name": {
+      "ru": "Пожарный"
+    },
+    "tags": {
+      "labor": 2,
+      "defense": 1,
+      "medicine": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} потушил{a} пожар на складе за минуту.",
+        "{player} вытащил{a} людей из задымлённого отсека."
+      ]
+    }
+  },
+  {
+    "id": "prof_rescuer",
+    "category": "profession",
+    "name": {
+      "ru": "Спасатель МЧС"
+    },
+    "tags": {
+      "survival": 2,
+      "medicine": 1,
+      "labor": 1
+    },
+    "detail": {
+      "ru": "стаж {years} лет"
+    },
+    "params": {
+      "years": [
+        1,
+        30
+      ]
+    },
+    "lines": {
+      "ru": [
+        "{player} вытащил{a} человека из-под завала голыми руками.",
+        "{player} знал{a}, что делать, в любой беде — и делал{a} это молча."
+      ]
+    }
+  },
+  {
+    "id": "prof_vet",
+    "category": "profession",
+    "name": {
+      "ru": "Ветеринар"
+    },
+    "tags": {
+      "medicine": 2,
+      "farming": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} лечил{a} людей так же уверенно, как раньше коров.",
+        "{player} выходил{a} пса, который прибился к бункеру."
+      ]
+    }
+  },
+  {
+    "id": "prof_meteorologist",
+    "category": "profession",
+    "name": {
+      "ru": "Метеоролог"
+    },
+    "tags": {
+      "science": 2,
+      "communication": 1
+    },
+    "weight": 0.7,
+    "lines": {
+      "ru": [
+        "{player} по облакам и ветру рассчитал{a}, когда снаружи станет безопасно.",
+        "{player} каждый день записывал{a} показания приборов."
+      ]
+    }
+  },
+  {
+    "id": "prof_pharmacist",
+    "category": "profession",
+    "name": {
+      "ru": "Фармацевт"
+    },
+    "tags": {
+      "medicine": 1,
+      "science": 1,
+      "medsupplies": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} знал{a} каждую таблетку в аптечке и чем её заменить.",
+        "{player} делал{a} лекарства из того, что было под рукой."
+      ]
+    }
+  },
+  {
+    "id": "prof_mechanic",
+    "category": "profession",
+    "name": {
+      "ru": "Автомеханик"
+    },
+    "tags": {
+      "engineering": 2,
+      "crafting": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} перебрал{a} генератор с закрытыми глазами.",
+        "{player} собрал{a} насос из деталей старого «Москвича»."
+      ]
+    }
+  },
+  {
+    "id": "prof_tailor",
+    "category": "profession",
+    "name": {
+      "ru": "Портной"
+    },
+    "nameFemale": {
+      "ru": "Швея"
+    },
+    "tags": {
+      "crafting": 2
+    },
+    "lines": {
+      "ru": [
+        "{player} перешил{a} одеяла в тёплую одежду на всех.",
+        "{player} зашил{a} даже порванный защитный костюм."
+      ]
+    }
+  },
+  {
+    "id": "prof_dentist",
+    "category": "profession",
+    "name": {
+      "ru": "Стоматолог"
+    },
+    "tags": {
+      "medicine": 2
+    },
+    "lines": {
+      "ru": [
+        "{player} вырвал{a} больной зуб плоскогубцами — и пациент сказал спасибо.",
+        "{player} лечил{a} не только зубы — выбора не было."
+      ]
+    }
+  },
+  {
+    "id": "prof_athlete",
+    "category": "profession",
+    "name": {
+      "ru": "Спортсмен"
+    },
+    "nameFemale": {
+      "ru": "Спортсменка"
+    },
+    "tags": {
+      "labor": 2,
+      "survival": 1
+    },
+    "lines": {
+      "ru": [
+        "{player} проводил{a} зарядку для всех — силы держались дольше.",
+        "{player} пробежал{a} до соседнего укрытия и обратно за ночь."
+      ]
+    }
+  },
+  {
+    "id": "prof_archaeologist",
+    "category": "profession",
+    "name": {
+      "ru": "Археолог"
+    },
+    "tags": {
+      "science": 1,
+      "survival": 1,
+      "labor": 1
+    },
+    "weight": 0.7,
+    "lines": {
+      "ru": [
+        "{player} умел{a} копать часами и не уставать.",
+        "{player} отыскал{a} под завалом старый склад с инструментами."
+      ]
+    }
+  },
+  {
+    "id": "prof_pilot",
+    "category": "profession",
+    "name": {
+      "ru": "Лётчик"
+    },
+    "nameFemale": {
+      "ru": "Лётчица"
+    },
+    "tags": {
+      "survival": 1,
+      "engineering": 1,
+      "leadership": 1
+    },
+    "weight": 0.7,
+    "lines": {
+      "ru": [
+        "{player} сохранял{a} спокойствие в любой панике — как в кабине при отказе двигателя.",
+        "{player} прокладывал{a} маршрут по звёздам, когда группа вышла наружу."
+      ]
+    }
   }
 ]
