@@ -27,7 +27,11 @@ dotnet run --project Game/BunkerSim -c Release -- Game/Content 1 10 --story=42 #
 исходников: Unity подхватит сгенерированные .cs из obj и сломается.
 
 ## Unity
-- Проект: `Unity/BunkerGame`, Unity 6 LTS, шаблон Universal 3D (URP).
+- Проект: `Unity/BunkerGame`, Unity **6000.3.29f1** (6.3 LTS), шаблон Universal 3D (URP 17.3).
+- Unity MCP (CoplayDev `com.coplaydev.unity-mcp`): HTTP-сервер `http://127.0.0.1:8080/mcp` поднимается сам при открытии
+  проекта — автозапуск включает `Assets/Editor/Bunker/McpAutoStart.cs`. В Claude Code сервер зовётся `UnityMCP`.
+- Сцена «зал совета»: `Assets/Scenes/CouncilRoom.unity` (собирается меню **Bunker → Scene → Build Council Room**),
+  на ней `MatchDebug` — по Play печатает в консоль партию и эпилог.
 - Ядро подключается как локальный пакет: в `Unity/BunkerGame/Packages/manifest.json` →
   `"com.bunker.core": "file:../../../Game/BunkerCore"`. Unity создаст `.meta` в `Game/BunkerCore` — их коммитим.
 - `Art/` тоже локальный пакет (`com.bunker.art`, `file:../../../Art`): модели берутся из `Packages/com.bunker.art/...`,
